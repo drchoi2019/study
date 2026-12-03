@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC84KCE6C1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QC84KCE6C1');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필수 방제 가감 | Interactive TCM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F7F3EF;
+            color: #374151;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            touch-action: manipulation;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', 'Noto Sans KR', serif;
+        }
+
+        /* Mask / Reveal cell styling for Memorization Mode */
+        .maskable-cell {
+            position: relative;
+            transition: background-color 0.2s ease;
+        }
+
+        .maskable-cell.is-masked {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .maskable-cell .cell-content {
+            transition: opacity 0.22s ease, filter 0.22s ease;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed) .cell-content {
+            opacity: 0;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .maskable-cell .mask-cover {
+            display: none;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed) .mask-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            inset: 6px 10px;
+            background-color: #d6d3d1;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.18),
+                rgba(255, 255, 255, 0.18) 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            border: 1px dashed #a8a29e;
+            border-radius: 6px;
+            color: #57534e;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed):hover .mask-cover,
+        .maskable-cell.is-masked:not(.is-revealed):focus-visible .mask-cover {
+            background-color: #c7c2be;
+            border-color: #78716c;
+            color: #292524;
+        }
+
+        .maskable-cell.is-masked.is-revealed {
+            background-color: #faf7f2;
+        }
+
+        .maskable-cell.is-masked:focus-visible {
+            outline: 2px solid #78716c;
+            outline-offset: -2px;
+            border-radius: 4px;
+        }
+
+        /* Sticky toolbar shadow */
+        .study-toolbar {
+            backdrop-filter: blur(8px);
+            background-color: rgba(247, 243, 239, 0.92);
+        }
+
+        .section-anchor {
+            scroll-margin-top: 5.5rem;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Standard Header -->
+    <header id="page-header"
+        class="w-full max-w-5xl mx-auto my-4 px-4 flex justify-between items-center">
+        <a href="index.html" id="header-link"
+            style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: rgb(55, 65, 81); text-decoration: none;">
+            &larr; Interactive TCM
+        </a>
+        <a href="#" onclick="toggleLanguage(event)"
+            class="px-3 py-1 bg-stone-200 text-stone-700 rounded-md text-sm font-bold hover:bg-stone-300 transition-colors">
+            Kor / Eng
+        </a>
+    </header>
+
+    <main class="w-full max-w-5xl mx-auto px-4 pb-12 flex-grow">
+        <!-- Page Title -->
+        <div class="text-center mb-6">
+            <h1 id="page-title" class="text-3xl md:text-4xl font-bold text-stone-800 mb-2">
+                필수 방제 가감
+            </h1>
+            <p id="page-subtitle" class="text-sm md:text-base text-stone-500">
+                방제학 시험 빈출 증상별 가감 약재(병음)와 출제 포인트 정리
+            </p>
+        </div>
+
+        <!-- Memorization Mode Toolbar -->
+        <div
+            class="study-toolbar sticky top-0 z-20 py-3 mb-6 border-y border-stone-200/90 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-memo-toggle" type="button" onclick="toggleMemoMode()"
+                        class="px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-white text-stone-700 border-stone-300 hover:bg-stone-100">
+                        암기 모드 OFF
+                    </button>
+
+                    <div id="memo-options" class="hidden flex-wrap items-center gap-1.5">
+                        <div class="inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-xs font-medium">
+                            <button id="btn-scope-herbs" type="button" onclick="setMaskScope('herbs')"
+                                class="px-2.5 py-1.5 rounded-md transition-colors bg-stone-700 text-white">
+                                약재만 가리기
+                            </button>
+                            <button id="btn-scope-both" type="button" onclick="setMaskScope('both')"
+                                class="px-2.5 py-1.5 rounded-md transition-colors text-stone-600 hover:bg-stone-100">
+                                약재 + 출제 포인트
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="memo-bulk-actions" class="hidden items-center gap-1.5">
+                    <button id="btn-hide-all" type="button" onclick="hideAllCells()"
+                        class="px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition-colors">
+                        모두 가리기
+                    </button>
+                    <button id="btn-show-all" type="button" onclick="revealAllCells()"
+                        class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                        모두 보기
+                    </button>
+                </div>
+            </div>
+
+            <p id="memo-hint" class="hidden text-xs text-stone-500">
+                가려진 칸을 클릭하면 정답이 나타납니다. 다시 클릭하면 숨겨집니다.
+            </p>
+        </div>
+
+        <!-- Category Quick Jump -->
+        <nav id="category-nav" aria-label="Categories"
+            class="flex flex-wrap justify-center gap-2 mb-8">
+        </nav>
+
+        <!-- Sections Container -->
+        <div id="sections-container" class="space-y-8"></div>
+    </main>
+
+    <footer class="text-center py-6 mt-8 text-sm text-stone-500">
+        <p>&copy; 2024 Hyungsuk Choi. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const UI_TEXT = {
+            ko: {
+                docTitle: "필수 방제 가감 | Interactive TCM",
+                pageTitle: "필수 방제 가감",
+                pageSubtitle: "방제학 시험 빈출 증상별 가감 약재(병음)와 출제 포인트 정리",
+                colSymptom: "증상",
+                colHerbs: "핵심 가감 약재 (병음)",
+                colPoint: "출제 포인트",
+                memoOff: "암기 모드 OFF",
+                memoOn: "암기 모드 ON",
+                scopeHerbs: "약재만 가리기",
+                scopeBoth: "약재 + 출제 포인트",
+                hideAll: "모두 가리기",
+                showAll: "모두 보기",
+                memoHint: "가려진 칸을 클릭하면 정답이 나타납니다. 다시 클릭하면 숨겨집니다.",
+                clickToReveal: "클릭하여 확인"
+            },
+            en: {
+                docTitle: "Formula Modification | Interactive TCM",
+                pageTitle: "Formula Modification",
+                pageSubtitle: "High-yield key herbs (Pinyin) and exam points for formula modifications by symptom",
+                colSymptom: "Symptom",
+                colHerbs: "Key Modification Herbs (Pinyin)",
+                colPoint: "Exam / Key Points",
+                memoOff: "Memorize Mode OFF",
+                memoOn: "Memorize Mode ON",
+                scopeHerbs: "Hide Herbs Only",
+                scopeBoth: "Hide Herbs + Points",
+                hideAll: "Hide All",
+                showAll: "Show All",
+                memoHint: "Click any masked cell to reveal the answer. Click again to hide.",
+                clickToReveal: "Click to reveal"
+            }
+        };
+
+        const MODIFICATION_DATA = [
+            {
+                id: "urinary-stones",
+                title: { ko: "비뇨기 · 결석", en: "Urinary · Stones" },
+                rows: [
+                    {
+                        symptom: { ko: "신장·요로결석 (石淋)", en: "Kidney / Urinary Stones (Shi Lin)" },
+                        herbs: {
+                            ko: "금전초(Jin Qian Cao), 해금사(Hai Jin Sha), 계내금(Ji Nei Jin)",
+                            en: "Jin Qian Cao, Hai Jin Sha, Ji Nei Jin"
+                        },
+                        point: {
+                            ko: "팔정산 가감 최빈출 3종 세트",
+                            en: "Most frequently tested trio for Ba Zheng San modifications"
+                        }
+                    },
+                    {
+                        symptom: { ko: "혈뇨 (血淋)", en: "Hematuria (Xue Lin)" },
+                        herbs: {
+                            ko: "소계(Xiao Ji), 백모근(Bai Mao Gen), 대계(Da Ji), 포황(Pu Huang)",
+                            en: "Xiao Ji, Bai Mao Gen, Da Ji, Pu Huang"
+                        },
+                        point: {
+                            ko: "하초 열성 혈뇨 (소계음자)",
+                            en: "Lower Jiao heat hematuria (Xiao Ji Yin Zi)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "소변 혼탁 (膏淋)", en: "Cloudy / Chylous Urine (Gao Lin)" },
+                        herbs: {
+                            ko: "비해(Bi Xie), 석창포(Shi Chang Pu)",
+                            en: "Bi Xie, Shi Chang Pu"
+                        },
+                        point: {
+                            ko: "비해분청음 핵심 약대",
+                            en: "Core herb pair of Bi Xie Fen Qing Yin"
+                        }
+                    },
+                    {
+                        symptom: { ko: "빈뇨·야뇨·유뇨", en: "Frequent Urination / Nocturia / Enuresis" },
+                        herbs: {
+                            ko: "익지인(Yi Zhi Ren), 상표초(Sang Piao Xiao), 오약(Wu Yao)",
+                            en: "Yi Zhi Ren, Sang Piao Xiao, Wu Yao"
+                        },
+                        point: {
+                            ko: "신기불고 (축천환)",
+                            en: "Kidney Qi not firm (Suo Quan Wan)"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "bleeding",
+                title: { ko: "출혈", en: "Bleeding" },
+                rows: [
+                    {
+                        symptom: { ko: "코피·토혈 (상초)", en: "Epistaxis / Hematemesis (Upper Jiao)" },
+                        herbs: {
+                            ko: "백모근(Bai Mao Gen), 측백엽(Ce Bai Ye), 우절(Ou Jie), 선학초(Xian He Cao)",
+                            en: "Bai Mao Gen, Ce Bai Ye, Ou Jie, Xian He Cao"
+                        },
+                        point: {
+                            ko: "상초 혈열 지혈",
+                            en: "Stop bleeding from Upper Jiao blood heat"
+                        }
+                    },
+                    {
+                        symptom: { ko: "각혈·객혈 (폐)", en: "Hemoptysis (Lung)" },
+                        herbs: {
+                            ko: "백급(Bai Ji), 아교(E Jiao), 선학초(Xian He Cao)",
+                            en: "Bai Ji, E Jiao, Xian He Cao"
+                        },
+                        point: {
+                            ko: "폐·위 점막 출혈 수렴",
+                            en: "Astringe Lung & Stomach mucosal bleeding"
+                        }
+                    },
+                    {
+                        symptom: { ko: "혈열 출혈 (전신·반진)", en: "Blood-Heat Bleeding (Systemic / Macules)" },
+                        herbs: {
+                            ko: "서각(Xi Jiao / 수우각), 생지황(Sheng Di Huang), 목단피(Mu Dan Pi)",
+                            en: "Xi Jiao (Shui Niu Jiao), Sheng Di Huang, Mu Dan Pi"
+                        },
+                        point: {
+                            ko: "청열양혈 지혈 (서각지황탕 계열)",
+                            en: "Clear heat, cool blood, stop bleeding (Xi Jiao Di Huang Tang family)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "하혈·치질 출혈", en: "Hematochezia / Hemorrhoidal Bleeding" },
+                        herbs: {
+                            ko: "괴화(Huai Hua), 지유(Di Yu)",
+                            en: "Huai Hua, Di Yu"
+                        },
+                        point: {
+                            ko: "대장 습열 출혈 (괴화산)",
+                            en: "Large Intestine damp-heat bleeding (Huai Hua San)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "어혈 동반 출혈", en: "Bleeding with Blood Stasis" },
+                        herbs: {
+                            ko: "삼칠(San Qi), 포황(Pu Huang), 천초근(Qian Cao Gen)",
+                            en: "San Qi, Pu Huang, Qian Cao Gen"
+                        },
+                        point: {
+                            ko: "지혈과 화어를 동시에 수행",
+                            en: "Simultaneously stops bleeding and transforms stasis"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "fever-thirst-throat",
+                title: { ko: "발열 · 갈증 · 인후", en: "Fever · Thirst · Throat" },
+                rows: [
+                    {
+                        symptom: { ko: "심한 갈증·진액 손상", en: "Severe Thirst / Fluid Damage" },
+                        herbs: {
+                            ko: "천화분(Tian Hua Fen), 노근(Lu Gen), 갈근(Ge Gen), 맥문동(Mai Men Dong), 과루인(Gua Lou Ren)",
+                            en: "Tian Hua Fen, Lu Gen, Ge Gen, Mai Men Dong, Gua Lou Ren"
+                        },
+                        point: {
+                            ko: "생진지갈 정석 (소시호탕 갈증 가감)",
+                            en: "Classic fluid-generating herbs (Xiao Chai Hu Tang thirst modification)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "고열·대갈 (양명열)", en: "High Fever & Great Thirst (Yangming Heat)" },
+                        herbs: {
+                            ko: "석고(Shi Gao), 지모(Zhi Mu)",
+                            en: "Shi Gao, Zhi Mu"
+                        },
+                        point: {
+                            ko: "백호탕 약대, 기분 실열",
+                            en: "Bai Hu Tang pair, Qi-level excess heat"
+                        }
+                    },
+                    {
+                        symptom: { ko: "음허 조열·골증열", en: "Yin-Deficiency Tidal Fever / Steaming Bone" },
+                        herbs: {
+                            ko: "지골피(Di Gu Pi), 청호(Qing Hao), 별갑(Bie Jia), 은시호(Yin Chai Hu)",
+                            en: "Di Gu Pi, Qing Hao, Bie Jia, Yin Chai Hu"
+                        },
+                        point: {
+                            ko: "청골산 / 청호별갑탕 계열",
+                            en: "Qing Gu San / Qing Hao Bie Jia Tang family"
+                        }
+                    },
+                    {
+                        symptom: { ko: "인후통·편도선 부종", en: "Sore Throat / Swollen Tonsils" },
+                        herbs: {
+                            ko: "우방자(Niu Bang Zi), 길경(Jie Geng), 사간(She Gan), 현삼(Xuan Shen), 판람근(Ban Lan Gen), 마발(Ma Bo)",
+                            en: "Niu Bang Zi, Jie Geng, She Gan, Xuan Shen, Ban Lan Gen, Ma Bo"
+                        },
+                        point: {
+                            ko: "은교산 가감 최빈출",
+                            en: "Top exam modifications for Yin Qiao San"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "respiratory-ent",
+                title: { ko: "호흡기 · 이비인후", en: "Respiratory · ENT" },
+                rows: [
+                    {
+                        symptom: { ko: "마른기침·조담 (燥咳)", en: "Dry Cough / Dry Phlegm" },
+                        herbs: {
+                            ko: "천패모(Chuan Bei Mu), 사삼(Sha Shen), 맥문동(Mai Men Dong), 행인(Xing Ren)",
+                            en: "Chuan Bei Mu, Sha Shen, Mai Men Dong, Xing Ren"
+                        },
+                        point: {
+                            ko: "윤폐지해 (상행탕 계열)",
+                            en: "Moisten Lung & stop cough (Sang Xing Tang family)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "황담·끈적한 가래", en: "Yellow / Sticky Phlegm" },
+                        herbs: {
+                            ko: "절패모(Zhe Bei Mu), 과루(Gua Lou), 황금(Huang Qin), 죽여(Zhu Ru)",
+                            en: "Zhe Bei Mu, Gua Lou, Huang Qin, Zhu Ru"
+                        },
+                        point: {
+                            ko: "청열화담 (실열=절패모, 조담·허증=천패모 구별)",
+                            en: "Clear heat & resolve phlegm (Excess heat = Zhe Bei Mu vs Dry/Deficiency = Chuan Bei Mu)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "천식·숨참", en: "Asthma / Wheezing / Dyspnea" },
+                        herbs: {
+                            ko: "행인(Xing Ren), 소자(Su Zi), 정력자(Ting Li Zi), 상백피(Sang Bai Pi)",
+                            en: "Xing Ren, Su Zi, Ting Li Zi, Sang Bai Pi"
+                        },
+                        point: {
+                            ko: "폐기 상역 하강",
+                            en: "Descend rebellious Lung Qi"
+                        }
+                    },
+                    {
+                        symptom: { ko: "코막힘·축농증", en: "Nasal Congestion / Sinusitis" },
+                        herbs: {
+                            ko: "신이화(Xin Yi Hua), 창이자(Cang Er Zi), 백지(Bai Zhi), 세신(Xi Xin)",
+                            en: "Xin Yi Hua, Cang Er Zi, Bai Zhi, Xi Xin"
+                        },
+                        point: {
+                            ko: "창이자산 조합",
+                            en: "Cang Er Zi San combination"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "digestive-liver",
+                title: { ko: "소화기 · 간담", en: "Digestive · Liver & Gallbladder" },
+                rows: [
+                    {
+                        symptom: { ko: "오심·구토", en: "Nausea / Vomiting" },
+                        herbs: {
+                            ko: "반하(Ban Xia), 생강(Sheng Jiang), 죽여(Zhu Ru, 열), 정향(Ding Xiang, 한)",
+                            en: "Ban Xia, Sheng Jiang, Zhu Ru (Heat), Ding Xiang (Cold)"
+                        },
+                        point: {
+                            ko: "한열에 따라 죽여(열)/정향(한) 구분",
+                            en: "Distinguish by Cold/Heat: Zhu Ru (Heat) vs Ding Xiang (Cold)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "식체·소화불량", en: "Food Stagnation / Indigestion" },
+                        herbs: {
+                            ko: "산사(Shan Zha), 신곡(Shen Qu), 맥아(Mai Ya), 내복자(Lai Fu Zi)",
+                            en: "Shan Zha, Shen Qu, Mai Ya, Lai Fu Zi"
+                        },
+                        point: {
+                            ko: "초삼선 (육류=산사, 곡물=맥아·신곡)",
+                            en: "Jiao San Xian (Meat = Shan Zha, Grains = Mai Ya & Shen Qu)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "위산 역류·속쓰림", en: "Acid Reflux / Heartburn" },
+                        herbs: {
+                            ko: "해표초(Hai Piao Xiao / 오적골), 와릉자(Wa Leng Zi), 좌금환(Huang Lian + Wu Zhu Yu)",
+                            en: "Hai Piao Xiao (Wu Zei Gu), Wa Leng Zi, Zuo Jin Wan (Huang Lian + Wu Zhu Yu)"
+                        },
+                        point: {
+                            ko: "제산 지통 최빈출",
+                            en: "Most frequently tested for antacid & pain relief"
+                        }
+                    },
+                    {
+                        symptom: { ko: "새벽 설사 (오경설)", en: "Daybreak Diarrhea (Cockcrow Diarrhea)" },
+                        herbs: {
+                            ko: "보골지(Bu Gu Zhi), 육두구(Rou Dou Kou), 오수유(Wu Zhu Yu)",
+                            en: "Bu Gu Zhi, Rou Dou Kou, Wu Zhu Yu"
+                        },
+                        point: {
+                            ko: "신양허 설사 (사신환)",
+                            en: "Kidney Yang deficiency diarrhea (Si Shen Wan)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "황달", en: "Jaundice" },
+                        herbs: {
+                            ko: "인진호(Yin Chen Hao)",
+                            en: "Yin Chen Hao"
+                        },
+                        point: {
+                            ko: "이습퇴황 핵심 (인진호탕)",
+                            en: "Key herb to drain dampness & resolve jaundice (Yin Chen Hao Tang)"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "headache-pain",
+                title: { ko: "두통 · 통증", en: "Headache · Pain" },
+                rows: [
+                    {
+                        symptom: { ko: "양명두통 (앞이마)", en: "Yangming Headache (Forehead)" },
+                        herbs: {
+                            ko: "백지(Bai Zhi), 갈근(Ge Gen)",
+                            en: "Bai Zhi, Ge Gen"
+                        },
+                        point: {
+                            ko: "부위별 인경약 시험 단골",
+                            en: "Classic exam question on channel-guiding herbs by region"
+                        }
+                    },
+                    {
+                        symptom: { ko: "태양두통 (뒷목·후두)", en: "Taiyang Headache (Occiput / Nape)" },
+                        herbs: {
+                            ko: "강활(Qiang Huo), 만형자(Man Jing Zi)",
+                            en: "Qiang Huo, Man Jing Zi"
+                        },
+                        point: {
+                            ko: "천궁다조산 가감",
+                            en: "Chuan Xiong Cha Tiao San modification"
+                        }
+                    },
+                    {
+                        symptom: { ko: "소양두통 (측두·편두통)", en: "Shaoyang Headache (Temporal / Migraine)" },
+                        herbs: {
+                            ko: "시호(Chai Hu), 황금(Huang Qin), 천궁(Chuan Xiong)",
+                            en: "Chai Hu, Huang Qin, Chuan Xiong"
+                        },
+                        point: {
+                            ko: "소양경 인경약",
+                            en: "Shaoyang channel-guiding herbs"
+                        }
+                    },
+                    {
+                        symptom: { ko: "궐음두통 (정수리)", en: "Jueyin Headache (Vertex)" },
+                        herbs: {
+                            ko: "고본(Gao Ben), 오수유(Wu Zhu Yu)",
+                            en: "Gao Ben, Wu Zhu Yu"
+                        },
+                        point: {
+                            ko: "정수리 두통 특효",
+                            en: "Specific herbs for vertex headache"
+                        }
+                    },
+                    {
+                        symptom: { ko: "옆구리 통증 (협통)", en: "Hypochondriac / Flank Pain" },
+                        herbs: {
+                            ko: "시호(Chai Hu), 천련자(Chuan Lian Zi), 연호색(Yan Hu Suo), 향부자(Xiang Fu)",
+                            en: "Chai Hu, Chuan Lian Zi, Yan Hu Suo, Xiang Fu"
+                        },
+                        point: {
+                            ko: "금령자산 (천련자+연호색)",
+                            en: "Jin Ling Zi San (Chuan Lian Zi + Yan Hu Suo)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "어깨·상지 통증", en: "Shoulder / Upper Limb Pain" },
+                        herbs: {
+                            ko: "강활(Qiang Huo), 강황(Jiang Huang), 계지(Gui Zhi), 상지(Sang Zhi)",
+                            en: "Qiang Huo, Jiang Huang, Gui Zhi, Sang Zhi"
+                        },
+                        point: {
+                            ko: "상초 인경 거풍습",
+                            en: "Upper-body guiding & wind-damp dispelling"
+                        }
+                    },
+                    {
+                        symptom: { ko: "허리·하지 통증", en: "Low Back / Lower Limb Pain" },
+                        herbs: {
+                            ko: "독활(Du Huo), 우슬(Niu Xi), 두충(Du Zhong), 속단(Xu Duan)",
+                            en: "Du Huo, Niu Xi, Du Zhong, Xu Duan"
+                        },
+                        point: {
+                            ko: "하초 보신 강근골",
+                            en: "Lower-body tonifying Kidney & strengthening sinews/bones"
+                        }
+                    },
+                    {
+                        symptom: { ko: "극심한 어혈 통증 (자통)", en: "Severe Stabbing Pain (Blood Stasis)" },
+                        herbs: {
+                            ko: "유향(Ru Xiang), 몰약(Mo Yao), 연호색(Yan Hu Suo), 실소산(Pu Huang + Wu Ling Zhi)",
+                            en: "Ru Xiang, Mo Yao, Yan Hu Suo, Shi Xiao San (Pu Huang + Wu Ling Zhi)"
+                        },
+                        point: {
+                            ko: "활혈지통 대표 조합",
+                            en: "Signature blood-invigorating & pain-relieving combination"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "mind-sweating",
+                title: { ko: "정신 · 땀", en: "Spirit · Sweating" },
+                rows: [
+                    {
+                        symptom: { ko: "불면·심계", en: "Insomnia / Palpitations" },
+                        herbs: {
+                            ko: "산조인(Suan Zao Ren), 원지(Yuan Zhi), 백자인(Bai Zi Ren), 야교등(Ye Jiao Teng)",
+                            en: "Suan Zao Ren, Yuan Zhi, Bai Zi Ren, Ye Jiao Teng"
+                        },
+                        point: {
+                            ko: "중진안신 시 용골·모려·자석",
+                            en: "For heavy settling: Long Gu, Mu Li, Ci Shi"
+                        }
+                    },
+                    {
+                        symptom: { ko: "자한 (기허)", en: "Spontaneous Sweating (Qi Deficiency)" },
+                        herbs: {
+                            ko: "황기(Huang Qi), 부소맥(Fu Xiao Mai), 마황근(Ma Huang Gen), 모려(Mu Li)",
+                            en: "Huang Qi, Fu Xiao Mai, Ma Huang Gen, Mu Li"
+                        },
+                        point: {
+                            ko: "옥병풍산 / 고표지한",
+                            en: "Yu Ping Feng San / Stabilize Exterior & stop sweating"
+                        }
+                    },
+                    {
+                        symptom: { ko: "도한 (음허·밤땀)", en: "Night Sweating (Yin Deficiency)" },
+                        herbs: {
+                            ko: "지모(Zhi Mu), 황백(Huang Bai), 오미자(Wu Wei Zi), 부소맥(Fu Xiao Mai), 모려(Mu Li), 나도근(Nuo Dao Gen)",
+                            en: "Zhi Mu, Huang Bai, Wu Wei Zi, Fu Xiao Mai, Mu Li, Nuo Dao Gen"
+                        },
+                        point: {
+                            ko: "당귀육황탕 계열",
+                            en: "Dang Gui Liu Huang Tang family"
+                        }
+                    },
+                    {
+                        symptom: { ko: "어지럼증 (간양상항)", en: "Dizziness (Liver Yang Rising)" },
+                        herbs: {
+                            ko: "천마(Tian Ma), 구등(Gou Teng), 석결명(Shi Jue Ming), 국화(Ju Hua)",
+                            en: "Tian Ma, Gou Teng, Shi Jue Ming, Ju Hua"
+                        },
+                        point: {
+                            ko: "평간잠양 식풍",
+                            en: "Calm Liver, anchor Yang, extinguish Wind"
+                        }
+                    }
+                ]
+            },
+            {
+                id: "gyn-skin-misc",
+                title: { ko: "부인과 · 피부 · 기타", en: "Gynecology · Skin · Misc" },
+                rows: [
+                    {
+                        symptom: { ko: "생리통 (痛經)", en: "Dysmenorrhea (Painful Menses)" },
+                        herbs: {
+                            ko: "연호색(Yan Hu Suo), 익모초(Yi Mu Cao), 향부자(Xiang Fu), 실소산(Wu Ling Zhi + Pu Huang)",
+                            en: "Yan Hu Suo, Yi Mu Cao, Xiang Fu, Shi Xiao San (Wu Ling Zhi + Pu Huang)"
+                        },
+                        point: {
+                            ko: "행기활혈 지통 (실소산)",
+                            en: "Move Qi, invigorate Blood, relieve pain (Shi Xiao San)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "유방 창통·유즙 불통", en: "Breast Distension / Insufficient Lactation" },
+                        herbs: {
+                            ko: "왕불류행(Wang Bu Liu Xing), 통초(Tong Cao), 청피(Qing Pi), 포공영(Pu Gong Ying, 염증)",
+                            en: "Wang Bu Liu Xing, Tong Cao, Qing Pi, Pu Gong Ying (inflammation)"
+                        },
+                        point: {
+                            ko: "통유 및 유선염 청열해독",
+                            en: "Promote lactation & clear heat-toxin for mastitis"
+                        }
+                    },
+                    {
+                        symptom: { ko: "태동불안 (安胎)", en: "Restless Fetus (Calm Fetus)" },
+                        herbs: {
+                            ko: "백출(Bai Zhu), 황금(Huang Qin), 속단(Xu Duan), 상기생(Sang Ji Sheng), 사인(Sha Ren)",
+                            en: "Bai Zhu, Huang Qin, Xu Duan, Sang Ji Sheng, Sha Ren"
+                        },
+                        point: {
+                            ko: "청열·보신·이기 안태",
+                            en: "Clear heat, tonify Kidney, regulate Qi to calm fetus"
+                        }
+                    },
+                    {
+                        symptom: { ko: "피부 가려움·두드러기", en: "Pruritus / Urticaria (Hives)" },
+                        herbs: {
+                            ko: "백선피(Bai Xian Pi), 지부자(Di Fu Zi), 선퇴(Chan Tui), 형개(Jing Jie), 방풍(Fang Feng)",
+                            en: "Bai Xian Pi, Di Fu Zi, Chan Tui, Jing Jie, Fang Feng"
+                        },
+                        point: {
+                            ko: "거풍지양 (습열 시 고삼)",
+                            en: "Dispel wind & stop itching (add Ku Shen for damp-heat)"
+                        }
+                    },
+                    {
+                        symptom: { ko: "갑상선종 (영류)", en: "Goiter / Thyroid Swelling (Ying Liu)" },
+                        herbs: {
+                            ko: "곤포(Kun Bu), 반하(Ban Xia)",
+                            en: "Kun Bu, Ban Xia"
+                        },
+                        point: {
+                            ko: "연견산결·화담",
+                            en: "Soften hardness, dissipate nodules, resolve phlegm"
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // State
+        let currentLang = 'ko';
+        let memoMode = false;
+        let maskScope = 'herbs'; // 'herbs' | 'both'
+        const revealedKeys = new Set();
+
+        function getLanguageFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('lang');
+            if (lang === 'en' || lang === 'eng' || lang === 'english') return 'en';
+            return 'ko';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function updateURL(lang) {
+            const url = new URL(window.location);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+        }
+
+        function renderToolbar() {
+            const t = UI_TEXT[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = t.docTitle;
+
+            document.getElementById('header-link').href = `index.html?lang=${currentLang}`;
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('page-subtitle').textContent = t.pageSubtitle;
+
+            const memoBtn = document.getElementById('btn-memo-toggle');
+            const memoOptions = document.getElementById('memo-options');
+            const bulkActions = document.getElementById('memo-bulk-actions');
+            const memoHint = document.getElementById('memo-hint');
+
+            if (memoMode) {
+                memoBtn.textContent = t.memoOn;
+                memoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-stone-800 text-white border-stone-800 hover:bg-stone-700';
+                memoOptions.classList.remove('hidden');
+                memoOptions.classList.add('flex');
+                bulkActions.classList.remove('hidden');
+                bulkActions.classList.add('flex');
+                memoHint.classList.remove('hidden');
+            } else {
+                memoBtn.textContent = t.memoOff;
+                memoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-white text-stone-700 border-stone-300 hover:bg-stone-100';
+                memoOptions.classList.add('hidden');
+                memoOptions.classList.remove('flex');
+                bulkActions.classList.add('hidden');
+                bulkActions.classList.remove('flex');
+                memoHint.classList.add('hidden');
+            }
+
+            const btnHerbs = document.getElementById('btn-scope-herbs');
+            const btnBoth = document.getElementById('btn-scope-both');
+            btnHerbs.textContent = t.scopeHerbs;
+            btnBoth.textContent = t.scopeBoth;
+
+            if (maskScope === 'herbs') {
+                btnHerbs.className = 'px-2.5 py-1.5 rounded-md transition-colors bg-stone-700 text-white';
+                btnBoth.className = 'px-2.5 py-1.5 rounded-md transition-colors text-stone-600 hover:bg-stone-100';
+            } else {
+                btnHerbs.className = 'px-2.5 py-1.5 rounded-md transition-colors text-stone-600 hover:bg-stone-100';
+                btnBoth.className = 'px-2.5 py-1.5 rounded-md transition-colors bg-stone-700 text-white';
+            }
+
+            document.getElementById('btn-hide-all').textContent = t.hideAll;
+            document.getElementById('btn-show-all').textContent = t.showAll;
+            memoHint.textContent = t.memoHint;
+        }
+
+        function renderCategoryNav() {
+            const nav = document.getElementById('category-nav');
+            nav.innerHTML = MODIFICATION_DATA.map(cat => `
+                <a href="#sec-${cat.id}"
+                   class="px-3 py-1.5 rounded-full text-xs md:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-200/70 hover:text-stone-900 transition-colors shadow-sm">
+                    ${escapeHtml(cat.title[currentLang])}
+                </a>
+            `).join('');
+        }
+
+        function shouldMaskField(field) {
+            if (!memoMode) return false;
+            if (field === 'herbs') return true;
+            if (field === 'point' && maskScope === 'both') return true;
+            return false;
+        }
+
+        function renderSections() {
+            const t = UI_TEXT[currentLang];
+            const container = document.getElementById('sections-container');
+
+            container.innerHTML = MODIFICATION_DATA.map((cat, catIdx) => {
+                const rowsHtml = cat.rows.map((row, rowIdx) => {
+                    const herbsKey = `${catIdx}-${rowIdx}-herbs`;
+                    const pointKey = `${catIdx}-${rowIdx}-point`;
+
+                    const maskHerbs = shouldMaskField('herbs');
+                    const maskPoint = shouldMaskField('point');
+                    const herbsRevealed = revealedKeys.has(herbsKey);
+                    const pointRevealed = revealedKeys.has(pointKey);
+
+                    const herbsClasses = [
+                        'maskable-cell px-4 py-3.5 text-sm md:text-[15px] text-stone-800 leading-relaxed align-top',
+                        maskHerbs ? 'is-masked' : '',
+                        maskHerbs && herbsRevealed ? 'is-revealed' : ''
+                    ].join(' ');
+
+                    const pointClasses = [
+                        'maskable-cell px-4 py-3.5 text-sm text-stone-600 leading-relaxed align-top',
+                        maskPoint ? 'is-masked' : '',
+                        maskPoint && pointRevealed ? 'is-revealed' : ''
+                    ].join(' ');
+
+                    return `
+                        <tr class="border-b border-stone-100 last:border-b-0 hover:bg-stone-50/70 transition-colors">
+                            <td class="px-4 py-3.5 text-sm md:text-[15px] font-semibold text-stone-800 align-top md:w-[24%]">
+                                ${escapeHtml(row.symptom[currentLang])}
+                            </td>
+                            <td class="${herbsClasses} md:w-[44%]"
+                                data-key="${herbsKey}"
+                                data-field="herbs"
+                                ${maskHerbs ? 'tabindex="0" role="button" aria-pressed="' + (herbsRevealed ? 'true' : 'false') + '"' : ''}>
+                                <div class="cell-content">${escapeHtml(row.herbs[currentLang])}</div>
+                                <div class="mask-cover" aria-hidden="true">${escapeHtml(t.clickToReveal)}</div>
+                            </td>
+                            <td class="${pointClasses} md:w-[32%]"
+                                data-key="${pointKey}"
+                                data-field="point"
+                                ${maskPoint ? 'tabindex="0" role="button" aria-pressed="' + (pointRevealed ? 'true' : 'false') + '"' : ''}>
+                                <div class="cell-content">${escapeHtml(row.point[currentLang])}</div>
+                                <div class="mask-cover" aria-hidden="true">${escapeHtml(t.clickToReveal)}</div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="sec-${cat.id}" class="section-anchor bg-white rounded-xl border border-stone-200/90 shadow-sm overflow-hidden">
+                        <div class="px-5 py-3.5 bg-stone-100/90 border-b border-stone-200 flex items-center justify-between">
+                            <h2 class="text-lg md:text-xl font-bold text-stone-800">
+                                ${escapeHtml(cat.title[currentLang])}
+                            </h2>
+                            <span class="text-xs font-medium text-stone-500">${cat.rows.length}</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-stone-50/80 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
+                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colSymptom)}</th>
+                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colHerbs)}</th>
+                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colPoint)}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            renderToolbar();
+            renderCategoryNav();
+            renderSections();
+        }
+
+        function toggleMemoMode() {
+            memoMode = !memoMode;
+            revealedKeys.clear();
+            renderAll();
+        }
+
+        function setMaskScope(scope) {
+            maskScope = scope;
+            revealedKeys.clear();
+            renderAll();
+        }
+
+        function hideAllCells() {
+            revealedKeys.clear();
+            renderSections();
+        }
+
+        function revealAllCells() {
+            MODIFICATION_DATA.forEach((cat, catIdx) => {
+                cat.rows.forEach((_, rowIdx) => {
+                    revealedKeys.add(`${catIdx}-${rowIdx}-herbs`);
+                    revealedKeys.add(`${catIdx}-${rowIdx}-point`);
+                });
+            });
+            renderSections();
+        }
+
+        function toggleCellReveal(cell) {
+            if (!cell || !cell.classList.contains('is-masked')) return;
+            const key = cell.dataset.key;
+            if (!key) return;
+            if (revealedKeys.has(key)) {
+                revealedKeys.delete(key);
+                cell.classList.remove('is-revealed');
+                cell.setAttribute('aria-pressed', 'false');
+            } else {
+                revealedKeys.add(key);
+                cell.classList.add('is-revealed');
+                cell.setAttribute('aria-pressed', 'true');
+            }
+        }
+
+        function toggleLanguage(event) {
+            event.preventDefault();
+            currentLang = currentLang === 'ko' ? 'en' : 'ko';
+            updateURL(currentLang);
+            renderAll();
+        }
+
+        // Event delegation for clicking or keyboard-toggling masked cells
+        document.getElementById('sections-container').addEventListener('click', (event) => {
+            const cell = event.target.closest('.maskable-cell.is-masked');
+            if (cell) toggleCellReveal(cell);
+        });
+
+        document.getElementById('sections-container').addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                const cell = event.target.closest('.maskable-cell.is-masked');
+                if (cell) {
+                    event.preventDefault();
+                    toggleCellReveal(cell);
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentLang = getLanguageFromURL();
+            renderAll();
+        });
+    </script>
+</body>
+
+</html>
