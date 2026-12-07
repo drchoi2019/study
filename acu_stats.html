@@ -35,6 +35,15 @@
 </head>
 <body class="bg-gray-100 p-4 md:p-8">
 
+    <header id="page-header" style="width: 100%; max-width: 56rem; margin: 0 auto 1rem auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" id="header-link" style="font-size: 1.125rem; font-weight: 600; color: rgb(55, 65, 81); text-decoration: none;">
+            &larr; Interactive TCM
+        </a>
+        <a href="#" onclick="toggleLanguage(event)" class="px-3 py-1 bg-stone-200 text-stone-700 rounded-md text-sm font-bold hover:bg-stone-300 transition-colors" style="text-decoration: none;">
+            Kor / Eng
+        </a>
+    </header>
+
     <!-- Main Container -->
     <div class="max-w-4xl mx-auto space-y-8">
 
@@ -132,7 +141,7 @@
 
         <!-- Third Chart: Preferred Acupuncture Styles of California Practitioners (CAB 2015) -->
         <div id="style-chart-card" class="bg-white shadow-lg rounded-lg overflow-hidden">
-            <header class="bg-slate-700 p-6 relative">
+            <header class="bg-slate-700 p-6">
                 <h1 class="text-2xl md:text-3xl font-bold text-white text-center">
                     <span data-lang="ko">가주 한의사 선호 침법</span>
                     <span data-lang="en">Preferred Acupuncture Styles of California Practitioners</span>
@@ -141,17 +150,20 @@
                     <span data-lang="ko">캘리포니아 침술위원회(CAB) 2015 직무분석</span>
                     <span data-lang="en">California Acupuncture Board (CAB) 2015 Occupational Analysis</span>
                 </p>
-                <a href="#" id="style-lang-toggle" class="absolute top-3 right-3 text-xs font-bold rounded-md px-2 py-1" style="background-color: #F7F3EF; color: rgb(68, 64, 60); text-decoration: none;">Kor / Eng</a>
             </header>
 
-            <div class="p-6 md:p-8 space-y-8">
-                <div id="style-chart-data" class="space-y-4">
-                    <!-- Horizontal bar chart will be rendered here -->
+            <div class="p-6 md:p-8">
+                <!-- Pie chart container -->
+                <div class="w-full flex justify-center">
+                    <svg id="style-pie-chart" width="400" height="400"></svg>
+                </div>
+
+                <!-- Legend -->
+                <div id="style-pie-legend" class="mt-8 flex flex-wrap justify-center gap-4">
+                    <!-- Legend will be rendered here -->
                 </div>
 
                 <footer class="mt-8 pt-4 border-t border-gray-200 text-xs text-gray-500">
-                    <p data-lang="ko" class="mt-4"><strong>계산 관련 참고:</strong> 응답자가 여러 침법을 중복 선택할 수 있었기 때문에 각 항목의 비율을 합하면 100%가 아니라 183.54%가 됩니다. 각 막대는 해당 침법을 선호한다고 답한 응답자의 비율입니다. 원 자료는 원그래프였지만, 합이 100%를 넘는 중복응답 자료는 원그래프로 그리면 조각 크기가 실제 비율과 달라지므로 가로 막대그래프로 다시 그렸습니다.</p>
-                    <p data-lang="en" class="mt-4"><strong>Note on Calculation:</strong> Respondents could select more than one style, so the percentages add up to 183.54%, not 100%. Each bar shows the share of respondents who reported preferring that style. The source figure was a pie chart; because multiple-response data exceeding 100% cannot be shown accurately as pie slices, it is redrawn here as a horizontal bar chart.</p>
                     <p data-lang="ko" class="mt-4"><strong>출처:</strong> California Acupuncture Board. (2015). Occupational Analysis of the Acupuncture Profession.</p>
                     <p data-lang="en" class="mt-4"><strong>Source:</strong> California Acupuncture Board. (2015). Occupational Analysis of the Acupuncture Profession.</p>
                 </footer>
@@ -201,6 +213,21 @@
             return barContainer;
         }
 
+        // --- Language Switching (same pattern as other pages) ---
+        let currentLang = 'ko';
+        let renderStyleLegend = () => {};
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.style.display = el.getAttribute('data-lang') === lang ? '' : 'none';
+            });
+            renderStyleLegend();
+        }
+        function toggleLanguage(event) {
+            event.preventDefault();
+            setLanguage(currentLang === 'ko' ? 'en' : 'ko');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             
             // --- 1. BAR CHART LOGIC ---
@@ -235,69 +262,76 @@
                 });
             }, 100);
 
-            // --- 3. PREFERRED ACUPUNCTURE STYLES (CAB 2015, multiple response) ---
+            // --- 3. PREFERRED ACUPUNCTURE STYLES (CAB 2015) - PIE CHART ---
+            // Order and colors follow the source figure (clockwise from 12 o'clock)
             const styleData = [
-                { ko: '중국 체침', en: 'Traditional Chinese Medicine', value: 58.74 },
-                { ko: '일본침', en: 'Japanese', value: 22.00 },
-                { ko: '오행침', en: 'Five Elements', value: 19.91 },
-                { ko: '동씨침', en: 'Master Tung', value: 18.42 },
-                { ko: '신경침', en: 'Neurophysiological', value: 17.77 },
-                { ko: '닥터 탄', en: 'Dr. Tan', value: 16.49 },
-                { ko: '이침', en: 'Auricular', value: 11.49 },
-                { ko: '고려 수지침', en: 'Korean Hand', value: 11.24 },
-                { ko: '두침', en: 'Scalp', value: 7.48 }
+                { ko: '중국 체침', en: 'Traditional Chinese Medicine', value: 58.74, color: '#4472C4' },
+                { ko: '신경침', en: 'Neurophysiological', value: 17.77, color: '#C0504D' },
+                { ko: '오행침', en: 'Five Elements', value: 19.91, color: '#9BBB59' },
+                { ko: '이침', en: 'Auricular', value: 11.49, color: '#8064A2' },
+                { ko: '두침', en: 'Scalp', value: 7.48, color: '#F79646' },
+                { ko: '동씨침', en: 'Master Tung', value: 18.42, color: '#E46C0A' },
+                { ko: '고려 수지침', en: 'Korean Hand', value: 11.24, color: '#95B3D7' },
+                { ko: '일본침', en: 'Japanese', value: 22.00, color: '#D99694' },
+                { ko: '닥터 탄', en: 'Dr. Tan', value: 16.49, color: '#C3D69B' }
             ];
-            const styleContainer = document.getElementById('style-chart-data');
-            const styleMax = 60; // axis max so the longest bar (58.74%) nearly fills the track
+            const styleLabel = d => currentLang === 'ko' ? `${d.ko} (${d.en})` : d.en;
 
-            styleData.forEach(item => {
-                const row = document.createElement('div');
-                row.className = 'flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3';
-                const label = document.createElement('div');
-                label.className = 'sm:w-56 text-sm font-semibold text-gray-800';
-                label.innerHTML = `<span data-lang="ko">${item.ko} <span class="text-gray-500 font-normal">(${item.en})</span></span><span data-lang="en">${item.en}</span>`;
-                row.appendChild(label);
-                const outer = document.createElement('div');
-                outer.className = 'flex-1 bg-gray-200 rounded-full h-6 overflow-hidden';
-                const inner = document.createElement('div');
-                inner.className = 'bar-inner h-6 rounded-full flex items-center justify-end pr-3';
-                inner.style.width = '0%';
-                inner.style.backgroundColor = '#334155';
-                inner.setAttribute('data-width', `${(item.value / styleMax) * 100}%`);
-                const val = document.createElement('span');
-                val.className = 'text-sm font-bold text-white';
-                val.textContent = `${item.value.toFixed(2)}%`;
-                inner.appendChild(val);
-                outer.appendChild(inner);
-                row.appendChild(outer);
-                styleContainer.appendChild(row);
-            });
+            const sWidth = 400, sHeight = 400;
+            const sRadius = Math.min(sWidth, sHeight) / 2 - 20;
+            const sSvg = d3.select("#style-pie-chart")
+                .attr("viewBox", `0 0 ${sWidth} ${sHeight}`)
+                .append("g")
+                .attr("transform", `translate(${sWidth / 2}, ${sHeight / 2})`);
+            const sPie = d3.pie().value(d => d.value).sort(null);
+            const sArc = d3.arc().innerRadius(0).outerRadius(sRadius);
+            const sTooltip = d3.select("#tooltip");
 
-            setTimeout(() => {
-                styleContainer.querySelectorAll('.bar-inner').forEach(bar => {
-                    bar.style.width = bar.getAttribute('data-width');
+            sSvg.selectAll("path")
+                .data(sPie(styleData))
+                .enter()
+                .append("path")
+                .attr("d", sArc)
+                .attr("fill", d => d.data.color)
+                .attr("stroke", "white")
+                .style("stroke-width", "2px")
+                .style("opacity", 0.9)
+                .on("mouseover", (event, d) => {
+                    d3.select(event.currentTarget).transition().duration(150)
+                        .style("opacity", 1).attr("transform", "scale(1.03)");
+                    sTooltip.style("opacity", 1)
+                        .html(`<strong>${styleLabel(d.data)}</strong><br>${d.data.value.toFixed(2)}%`)
+                        .style("left", (event.pageX + 15) + "px")
+                        .style("top", (event.pageY - 28) + "px");
+                })
+                .on("mousemove", (event) => {
+                    sTooltip.style("left", (event.pageX + 15) + "px")
+                        .style("top", (event.pageY - 28) + "px");
+                })
+                .on("mouseout", (event) => {
+                    d3.select(event.currentTarget).transition().duration(150)
+                        .style("opacity", 0.9).attr("transform", "scale(1)");
+                    sTooltip.style("opacity", 0);
                 });
-            }, 100);
 
-            // Language for chart 3: ?lang= param, then saved preference, default 'ko'
-            function setStyleLang(lang) {
-                document.querySelectorAll('#style-chart-card [data-lang]').forEach(el => {
-                    el.style.display = el.getAttribute('data-lang') === lang ? '' : 'none';
-                });
-                document.getElementById('style-chart-card').setAttribute('data-current-lang', lang);
-                try { localStorage.setItem('preferredLanguage', lang); } catch (e) {}
-            }
-            let styleLang = new URLSearchParams(window.location.search).get('lang');
-            if (styleLang !== 'ko' && styleLang !== 'en') {
-                try { styleLang = localStorage.getItem('preferredLanguage'); } catch (e) { styleLang = null; }
-            }
-            if (styleLang !== 'ko' && styleLang !== 'en') styleLang = 'ko';
-            setStyleLang(styleLang);
-            document.getElementById('style-lang-toggle').addEventListener('click', (event) => {
-                event.preventDefault();
-                const cur = document.getElementById('style-chart-card').getAttribute('data-current-lang');
-                setStyleLang(cur === 'ko' ? 'en' : 'ko');
-            });
+            const sLegend = d3.select("#style-pie-legend").selectAll(".legend-item")
+                .data(styleData)
+                .enter()
+                .append("div")
+                .attr("class", "legend-item flex items-center");
+            sLegend.append("span")
+                .attr("class", "w-4 h-4 rounded-full mr-2")
+                .style("background-color", d => d.color);
+            sLegend.append("span")
+                .attr("class", "style-legend-text text-sm font-medium text-gray-700");
+            renderStyleLegend = () => {
+                d3.selectAll("#style-pie-legend .style-legend-text")
+                    .text(d => `${styleLabel(d)} ${d.value.toFixed(2)}%`);
+            };
+
+            // Initial language: ?lang= param (default 'ko'), same as other pages
+            const langFromUrl = new URLSearchParams(window.location.search).get('lang');
+            setLanguage(langFromUrl === 'en' ? 'en' : 'ko');
 
             // --- 2. PIE CHART LOGIC ---
             const pieData = [
