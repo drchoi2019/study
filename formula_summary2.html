@@ -31,7 +31,73 @@
         }
 
         .section-anchor {
-            scroll-margin-top: 1.5rem;
+            scroll-margin-top: 5.5rem;
+        }
+
+        .study-toolbar {
+            backdrop-filter: blur(8px);
+            background-color: rgba(247, 243, 239, 0.92);
+        }
+
+        /* Mask / Reveal cell styling for Memorization Mode */
+        .maskable-cell {
+            position: relative;
+            transition: background-color 0.2s ease;
+        }
+
+        .maskable-cell.is-masked {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .maskable-cell .cell-content {
+            transition: opacity 0.22s ease, filter 0.22s ease;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed) .cell-content {
+            opacity: 0;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .maskable-cell .mask-cover {
+            display: none;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed) .mask-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            inset: 6px 10px;
+            background-color: #d6d3d1;
+            background-image: repeating-linear-gradient(-45deg,
+                    rgba(255, 255, 255, 0.18),
+                    rgba(255, 255, 255, 0.18) 6px,
+                    transparent 6px,
+                    transparent 12px);
+            border: 1px dashed #a8a29e;
+            border-radius: 6px;
+            color: #57534e;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .maskable-cell.is-masked:not(.is-revealed):hover .mask-cover,
+        .maskable-cell.is-masked:not(.is-revealed):focus-visible .mask-cover {
+            background-color: #c7c2be;
+            border-color: #78716c;
+            color: #292524;
+        }
+
+        .maskable-cell.is-masked.is-revealed {
+            background-color: #faf7f2;
+        }
+
+        .maskable-cell.is-masked:focus-visible {
+            outline: 2px solid #78716c;
+            outline-offset: -2px;
+            border-radius: 4px;
         }
 
         .quiz-choice.is-correct {
@@ -66,12 +132,27 @@
     <main class="w-full max-w-5xl mx-auto px-4 pb-12 flex-grow">
         <!-- Page Title -->
         <div class="text-center mb-6">
-            <h1 id="page-title" class="text-3xl md:text-4xl font-bold text-stone-800 mb-2">
+            <h1 id="page-title" class="text-3xl md:text-4xl font-bold text-stone-800">
                 방제학 2 요약
             </h1>
-            <p id="page-subtitle" class="text-sm md:text-base text-stone-500">
-                화해·사하·거습·거담·치조제 핵심 요약과 기출 퀴즈
-            </p>
+        </div>
+
+        <!-- Memorization Mode Toolbar -->
+        <div class="study-toolbar sticky top-0 z-20 py-3 mb-6 border-y border-stone-200/90 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="btn-memo-toggle" type="button" onclick="toggleMemoMode()"
+                    class="px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-white text-stone-700 border-stone-300 hover:bg-stone-100">
+                </button>
+                <div id="memo-bulk-actions" class="hidden items-center gap-1.5">
+                    <button id="btn-hide-all" type="button" onclick="hideAllCells()"
+                        class="px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-200 text-stone-700 hover:bg-stone-300 transition-colors">
+                    </button>
+                    <button id="btn-show-all" type="button" onclick="revealAllCells()"
+                        class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                    </button>
+                </div>
+            </div>
+            <p id="memo-hint" class="hidden text-xs text-stone-500"></p>
         </div>
 
         <!-- Category Quick Jump -->
@@ -109,24 +190,32 @@
             ko: {
                 docTitle: "방제학 2 요약 | Interactive TCM",
                 pageTitle: "방제학 2 요약",
-                pageSubtitle: "화해·사하·거습·거담·치조제 핵심 요약과 기출 퀴즈",
-                colFormula: "처방",
-                colDesc: "설명",
                 quiz: "퀴즈",
                 answer: "정답",
                 correct: "정답입니다!",
-                wrong: "오답입니다."
+                wrong: "오답입니다.",
+                memoOff: "암기 모드 OFF",
+                memoOn: "암기 모드 ON",
+                hideAll: "모두 가리기",
+                showAll: "모두 보기",
+                memoHint: "설명을 보고 처방 이름을 맞혀 보세요. 가려진 칸을 클릭하면 정답이 나타나고, 다시 클릭하면 숨겨집니다.",
+                clickToReveal: "클릭하여 확인",
+                copySource: "출처: Interactive TCM © Hyungsuk Choi"
             },
             en: {
                 docTitle: "Formula Summary 2 | Interactive TCM",
                 pageTitle: "Formula Summary 2",
-                pageSubtitle: "Key points of harmonizing, purgative, damp-dispelling, phlegm, and dryness formulas with exam quizzes",
-                colFormula: "Formula",
-                colDesc: "Description",
                 quiz: "Quiz",
                 answer: "Answer",
                 correct: "Correct!",
-                wrong: "Incorrect."
+                wrong: "Incorrect.",
+                memoOff: "Memorize Mode OFF",
+                memoOn: "Memorize Mode ON",
+                hideAll: "Hide All",
+                showAll: "Show All",
+                memoHint: "Read the description and name the formula. Click a masked cell to reveal it; click again to hide.",
+                clickToReveal: "Click to reveal",
+                copySource: "Source: Interactive TCM © Hyungsuk Choi"
             }
         };
 
@@ -294,19 +383,6 @@
                         desc: {
                             ko: "신양허 변비(소변청장, 요슬산연), 대황 없음. 육종용(군, 온신익정, 윤장)·당귀·우슬(신) + 승마(승청강탁)·택사(탁음 배출)",
                             en: "Kidney yang deficiency constipation (clear profuse urine, sore weak lower back and knees); no Da Huang. Rou Cong Rong (chief: warms kidney, augments essence, moistens intestines), Dang Gui, Niu Xi (deputies) + Sheng Ma (raises clear, descends turbid), Ze Xie (drains turbid yin)"
-                        }
-                    },
-                    {
-                        name: { ko: "증액탕 (Zeng Ye Tang)", en: "Zeng Ye Tang (Increase the Fluids Decoction)" },
-                        desc: {
-                            ko: "양명 음허변비(증수행주), 대황 없음. 현삼(군)·맥문동·생지황",
-                            en: "Yangming yin-deficiency constipation (increase water to float the boat); no Da Huang. Xuan Shen (chief), Mai Men Dong, Sheng Di Huang"
-                        },
-                        quiz: {
-                            q: "Which of the following herbs can be added to Xiao Cheng Qi Tang if the patient presents with damage to the Yin Fluids characterized by dry lips, a burnt yellow, dry tongue coating, and a thin and rapid pulse?",
-                            choices: ["Shi Gao, Zhi Mu", "Sheng Di Huang, Xuan Shen, Mai Men Dong", "Lai Fu Zi", "Tao Ren, Chi Shao, Gui Zhi"],
-                            answer: 1,
-                            note: { ko: "증액탕 구성 약재", en: "The herbs of Zeng Ye Tang" }
                         }
                     }
                 ]
@@ -637,6 +713,19 @@
                             choices: ["Mai Men Dong Tang (Ophiopogonis Decoction)", "Bei Mu Gua Lou San (Fritillaria and Trichosanthes Fruit Powder)", "Yu Ping Feng San (Jade Windscreen Powder)", "Dang Gui Bu Xue Tang (Tangkuei Decoction to Tonify the Blood)"],
                             answer: 0
                         }
+                    },
+                    {
+                        name: { ko: "증액탕 (Zeng Ye Tang)", en: "Zeng Ye Tang (Increase the Fluids Decoction)" },
+                        desc: {
+                            ko: "양명 음허변비(증수행주), 대황 없음. 현삼(군)·맥문동·생지황",
+                            en: "Yangming yin-deficiency constipation (increase water to float the boat); no Da Huang. Xuan Shen (chief), Mai Men Dong, Sheng Di Huang"
+                        },
+                        quiz: {
+                            q: "Which of the following herbs can be added to Xiao Cheng Qi Tang if the patient presents with damage to the Yin Fluids characterized by dry lips, a burnt yellow, dry tongue coating, and a thin and rapid pulse?",
+                            choices: ["Shi Gao, Zhi Mu", "Sheng Di Huang, Xuan Shen, Mai Men Dong", "Lai Fu Zi", "Tao Ren, Chi Shao, Gui Zhi"],
+                            answer: 1,
+                            note: { ko: "증액탕 구성 약재", en: "The herbs of Zeng Ye Tang" }
+                        }
                     }
                 ]
             }
@@ -645,6 +734,20 @@
         // State
         let currentLang = 'ko';
         let openQuiz = null; // { catIdx, rowIdx }
+        let memoMode = false;
+        const revealedKeys = new Set();
+
+        // Invisible watermark: "HSChoi" encoded as zero-width characters (0 = U+200B, 1 = U+200C)
+        const WATERMARK = '\u2060' + Array.from('HSChoi')
+            .map(c => c.charCodeAt(0).toString(2).padStart(8, '0'))
+            .join('')
+            .replace(/0/g, '\u200B')
+            .replace(/1/g, '\u200C') + '\u2060';
+
+        function addWatermark(text) {
+            const i = text.indexOf(' ', Math.floor(text.length / 2));
+            return i < 0 ? text + WATERMARK : text.slice(0, i) + WATERMARK + text.slice(i);
+        }
 
         function getLanguageFromURL() {
             const params = new URLSearchParams(window.location.search);
@@ -677,7 +780,20 @@
             document.title = t.docTitle;
             document.getElementById('header-link').href = `index.html?lang=${currentLang}`;
             document.getElementById('page-title').textContent = t.pageTitle;
-            document.getElementById('page-subtitle').textContent = t.pageSubtitle;
+
+            const memoBtn = document.getElementById('btn-memo-toggle');
+            const bulkActions = document.getElementById('memo-bulk-actions');
+            const memoHint = document.getElementById('memo-hint');
+            memoBtn.textContent = memoMode ? t.memoOn : t.memoOff;
+            memoBtn.className = memoMode
+                ? 'px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-stone-800 text-white border-stone-800 hover:bg-stone-700'
+                : 'px-4 py-2 rounded-lg text-sm font-bold transition-colors border shadow-sm bg-white text-stone-700 border-stone-300 hover:bg-stone-100';
+            bulkActions.classList.toggle('hidden', !memoMode);
+            bulkActions.classList.toggle('flex', memoMode);
+            memoHint.classList.toggle('hidden', !memoMode);
+            memoHint.textContent = t.memoHint;
+            document.getElementById('btn-hide-all').textContent = t.hideAll;
+            document.getElementById('btn-show-all').textContent = t.showAll;
         }
 
         function renderCategoryNav() {
@@ -696,17 +812,21 @@
 
             container.innerHTML = FORMULA_DATA.map((cat, catIdx) => {
                 const rowsHtml = cat.rows.map((row, rowIdx) => {
+                    const key = `${catIdx}-${rowIdx}`;
                     const quizLink = row.quiz
                         ? ` <button type="button" class="quiz-link ml-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-stone-700 text-white hover:bg-stone-600 transition-colors align-middle"
                                data-cat="${catIdx}" data-row="${rowIdx}">${escapeHtml(t.quiz)}</button>`
                         : '';
                     return `
                         <tr class="border-b border-stone-100 last:border-b-0 hover:bg-stone-50/70 transition-colors">
-                            <td class="px-4 py-3.5 text-sm md:text-[15px] font-semibold text-stone-800 align-top md:w-[28%]">
-                                ${escapeHtml(row.name[currentLang])}
+                            <td class="maskable-cell px-4 py-3.5 text-sm md:text-[15px] font-semibold text-stone-800 align-top md:w-[28%] ${memoMode ? 'is-masked' : ''} ${memoMode && revealedKeys.has(key) ? 'is-revealed' : ''}"
+                                data-key="${key}"
+                                ${memoMode ? 'tabindex="0" role="button" aria-pressed="' + revealedKeys.has(key) + '"' : ''}>
+                                <div class="cell-content">${escapeHtml(row.name[currentLang])}</div>
+                                <div class="mask-cover" aria-hidden="true">${escapeHtml(t.clickToReveal)}</div>
                             </td>
                             <td class="px-4 py-3.5 text-sm md:text-[15px] text-stone-700 leading-relaxed align-top">
-                                ${escapeHtml(row.desc[currentLang])}${quizLink}
+                                ${escapeHtml(addWatermark(row.desc[currentLang]))}${quizLink}
                             </td>
                         </tr>
                     `;
@@ -722,12 +842,6 @@
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse min-w-[600px]">
-                                <thead>
-                                    <tr class="bg-stone-50/80 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
-                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colFormula)}</th>
-                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colDesc)}</th>
-                                    </tr>
-                                </thead>
                                 <tbody>
                                     ${rowsHtml}
                                 </tbody>
@@ -807,6 +921,34 @@
             renderQuiz();
         }
 
+        function toggleMemoMode() {
+            memoMode = !memoMode;
+            revealedKeys.clear();
+            renderHeader();
+            renderSections();
+        }
+
+        function hideAllCells() {
+            revealedKeys.clear();
+            renderSections();
+        }
+
+        function revealAllCells() {
+            FORMULA_DATA.forEach((cat, catIdx) => {
+                cat.rows.forEach((_, rowIdx) => revealedKeys.add(`${catIdx}-${rowIdx}`));
+            });
+            renderSections();
+        }
+
+        function toggleCellReveal(cell) {
+            const key = cell.dataset.key;
+            const revealed = !revealedKeys.has(key);
+            if (revealed) revealedKeys.add(key);
+            else revealedKeys.delete(key);
+            cell.classList.toggle('is-revealed', revealed);
+            cell.setAttribute('aria-pressed', String(revealed));
+        }
+
         function toggleLanguage(event) {
             event.preventDefault();
             currentLang = currentLang === 'ko' ? 'en' : 'ko';
@@ -816,7 +958,30 @@
 
         document.getElementById('sections-container').addEventListener('click', (event) => {
             const link = event.target.closest('.quiz-link');
-            if (link) showQuiz(Number(link.dataset.cat), Number(link.dataset.row));
+            if (link) {
+                showQuiz(Number(link.dataset.cat), Number(link.dataset.row));
+                return;
+            }
+            const cell = event.target.closest('.maskable-cell.is-masked');
+            if (cell) toggleCellReveal(cell);
+        });
+
+        document.getElementById('sections-container').addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const cell = event.target.closest('.maskable-cell.is-masked');
+            if (cell) {
+                event.preventDefault();
+                toggleCellReveal(cell);
+            }
+        });
+
+        // Append source attribution to copied text
+        document.addEventListener('copy', (event) => {
+            const text = window.getSelection().toString();
+            if (!text.trim() || !event.clipboardData) return;
+            const url = window.location.origin + window.location.pathname;
+            event.clipboardData.setData('text/plain', `${text}\n\n${UI_TEXT[currentLang].copySource} - ${url}`);
+            event.preventDefault();
         });
 
         document.getElementById('quiz-choices').addEventListener('click', (event) => {
