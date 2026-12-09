@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC84KCE6C1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QC84KCE6C1');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방제학 2 요약 | Interactive TCM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F7F3EF;
+            color: #374151;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            touch-action: manipulation;
+        }
+
+        .section-anchor {
+            scroll-margin-top: 1.5rem;
+        }
+
+        .quiz-choice.is-correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+
+        .quiz-choice.is-wrong {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- Standard Header -->
+    <header id="page-header"
+        class="w-full max-w-5xl mx-auto my-4 px-4 flex justify-between items-center">
+        <a href="index.html" id="header-link"
+            style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: rgb(55, 65, 81); text-decoration: none;">
+            &larr; Interactive TCM
+        </a>
+        <a href="#" onclick="toggleLanguage(event)"
+            class="px-3 py-1 bg-stone-200 text-stone-700 rounded-md text-sm font-bold hover:bg-stone-300 transition-colors">
+            Kor / Eng
+        </a>
+    </header>
+
+    <main class="w-full max-w-5xl mx-auto px-4 pb-12 flex-grow">
+        <!-- Page Title -->
+        <div class="text-center mb-6">
+            <h1 id="page-title" class="text-3xl md:text-4xl font-bold text-stone-800 mb-2">
+                방제학 2 요약
+            </h1>
+            <p id="page-subtitle" class="text-sm md:text-base text-stone-500">
+                화해·사하·거습·거담·소도·치조제 핵심 요약과 기출 퀴즈
+            </p>
+        </div>
+
+        <!-- Category Quick Jump -->
+        <nav id="category-nav" aria-label="Categories"
+            class="flex flex-wrap justify-center gap-2 mb-8">
+        </nav>
+
+        <!-- Sections Container -->
+        <div id="sections-container" class="space-y-8"></div>
+    </main>
+
+    <footer class="text-center py-6 mt-8 text-sm text-stone-500">
+        <p>&copy; 2024 Hyungsuk Choi. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4"
+        role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="px-5 py-3.5 bg-stone-100/90 border-b border-stone-200 flex items-center justify-between sticky top-0">
+                <h3 id="quiz-title" class="text-base md:text-lg font-bold text-stone-800"></h3>
+                <button type="button" onclick="closeQuiz()" aria-label="Close"
+                    class="w-8 h-8 rounded-md text-stone-500 hover:bg-stone-200 hover:text-stone-800 text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-5">
+                <p id="quiz-question" class="text-sm md:text-[15px] text-stone-800 leading-relaxed mb-4"></p>
+                <div id="quiz-choices" class="flex flex-col gap-2"></div>
+                <div id="quiz-result" class="hidden mt-4 p-3 rounded-lg bg-stone-50 border border-stone-200 text-sm text-stone-700 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const UI_TEXT = {
+            ko: {
+                docTitle: "방제학 2 요약 | Interactive TCM",
+                pageTitle: "방제학 2 요약",
+                pageSubtitle: "화해·사하·거습·거담·소도·치조제 핵심 요약과 기출 퀴즈",
+                colFormula: "처방",
+                colDesc: "설명",
+                quiz: "퀴즈",
+                answer: "정답",
+                correct: "정답입니다!",
+                wrong: "오답입니다."
+            },
+            en: {
+                docTitle: "Formula Summary 2 | Interactive TCM",
+                pageTitle: "Formula Summary 2",
+                pageSubtitle: "Key points of harmonizing, purgative, damp-dispelling, phlegm, reducing food stagnation and dryness formulas with exam quizzes",
+                colFormula: "Formula",
+                colDesc: "Description",
+                quiz: "Quiz",
+                answer: "Answer",
+                correct: "Correct!",
+                wrong: "Incorrect."
+            }
+        };
+
+        // quiz.q / quiz.choices / quiz.note: plain string (same in both languages) or { ko, en }
+        const FORMULA_DATA = [
+            {
+                id: "harmonize",
+                title: { ko: "화해제", en: "Harmonizing Formulas" },
+                rows: [
+                    {
+                        name: { ko: "소시호탕 (Xiao Chai Hu Tang)", en: "Xiao Chai Hu Tang (Minor Bupleurum Decoction)" },
+                        desc: {
+                            ko: "소양증(한열왕래), 구고, 인건, 목현, 흉협고만, 묵묵불욕음식, 심번희구(시험). 시호+황금 화해소양, 인삼·감초·대조 부정거사. 감모+피로+소화기(임상)",
+                            en: "Shaoyang syndrome (alternating chills and fever), bitter taste, dry throat, dizziness, chest and hypochondriac fullness, taciturn with no desire to eat, irritability with frequent vomiting (exam). Chai Hu + Huang Qin harmonize Shaoyang; Ren Shen, Gan Cao, Da Zao support the upright and expel pathogens. Clinically: common cold + fatigue + digestive symptoms"
+                        },
+                        quiz: {
+                            q: "A 43-year-old male complains of discomfort and pain in the upper right abdominal quadrant for about one week. He also complains of fatigue, malaise (general feeling of discomfort), nausea, anorexia and flatulence, alternating fever with chills, dark urine and slightly loose stool. His tongue has a thin white coating, and his pulse is wiry. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Si Ni San (Frigid Extremities Powder)", "Xiao Yao San (Rambling Powder)", "Xiao Chai Hu Tang (Minor Bupleurum Decoction)", "Wu Zhu Yu Tang (Evodia Decoction)"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        name: { ko: "반하사심탕 (Ban Xia Xie Xin Tang)", en: "Ban Xia Xie Xin Tang (Pinellia Decoction to Drain the Epigastrium)" },
+                        desc: {
+                            ko: "한열착잡 심하비(단만이불통, 구토, 장명, 설사). 신개고강(반하·건강 + 황련·황금)",
+                            en: "Epigastric focal distention from mixed cold and heat (fullness without pain, vomiting, borborygmus, diarrhea). Pungent to open, bitter to descend (Ban Xia, Gan Jiang + Huang Lian, Huang Qin)"
+                        },
+                        quiz: {
+                            q: "A 39-year-old female was diagnosed with chronic hepatitis-B last year. She visits complaining of distention, fullness and tightness in the epigastric region, though she reports no actual pain. She also suffers from nausea, retching, borborygmus, loose stools and reduced appetite. She has a thin greasy yellow coating, and her pulse is wiry and rapid. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Ban Xia Xie Xin Tang (Pinellia Decoction to Drain the Epigastrium)", "Li Zhong Wan (Regulate the Middle Pill)", "Bao He Wan (Preserve Harmony Pill)", "Xiao Cheng Qi Tang (Minor Order the Qi Decoction)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "사역산 (Si Ni San)", en: "Si Ni San (Frigid Extremities Powder)" },
+                        desc: {
+                            ko: "간비기울 양울궐역(양기가 울체되어 사말에 도달하지 못함, 수족불온). 시호·백작·지실·감초 1:1:1:1 (cf. 사역탕: 진한, 백호탕: 열궐 진열가한)",
+                            en: "Liver-spleen qi constraint with yang constraint reversal (constrained yang cannot reach the extremities → cold hands and feet). Chai Hu, Bai Shao, Zhi Shi, Gan Cao 1:1:1:1 (cf. Si Ni Tang: true cold; Bai Hu Tang: heat reversal, true heat with false cold)"
+                        },
+                        quiz: {
+                            q: "A 59-year-old female patient was prescribed Liu Wei Di Huang Wan (Six Ingredient Pill with Rehmannia) for her hot flashes and has been consistently taking the formula for six months. The hot flashes have not disappeared, but have reduced in both severity and frequency. She reports noticing that over the last two weeks she has developed Raynaud's disease, complaining of cold fingers and toes, feelings of irritability, and fullness of the chest. Her tongue is red with a slightly yellow coat and her pulse is wiry. Which formula is indicated?",
+                            choices: ["Si Ni Tang (Frigid Extremities Decoction)", "Si Ni San (Frigid Extremities Powder)", "Xiao Yao San (Rambling Powder)", "Xiao Chai Hu Tang (Minor Bupleurum Decoction)"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "소요산 (Xiao Yao San)", en: "Xiao Yao San (Rambling Powder)" },
+                        desc: {
+                            ko: "간울혈허, 비기허. 월경불순, 유방창통, 피로. 시호(군) + 당귀·백작(양혈) + 백출·복령(건비) + 박하·외강 소량",
+                            en: "Liver constraint with blood deficiency and spleen qi deficiency: irregular menstruation, breast distention and pain, fatigue. Chai Hu (chief) + Dang Gui, Bai Shao (nourish blood) + Bai Zhu, Fu Ling (strengthen spleen) + small amounts of Bo He and roasted ginger"
+                        },
+                        quiz: {
+                            q: "Which of the following is NOT an indication for Xiao Yao San (Free Wanderer Powder)?",
+                            choices: ["Irregular menstruation", "Breast distention and pain", "Bilateral hypochondriac pain", "High fever and vexing thirst"],
+                            answer: 3
+                        }
+                    },
+                    {
+                        name: { ko: "가미소요산 (Jia Wei Xiao Yao San)", en: "Jia Wei Xiao Yao San (Augmented Rambling Powder)" },
+                        desc: {
+                            ko: "간울혈허 화왕(안면홍조, 번조, 갱년기). 소요산 + 목단피·치자 (단치소요산)",
+                            en: "Liver constraint and blood deficiency with heat (facial flushing, irritability, menopause). Xiao Yao San + Mu Dan Pi, Zhi Zi (Dan Zhi Xiao Yao San)"
+                        },
+                        quiz: {
+                            q: "48/F menopause (hot flushes), premenstrual or menstrual syndrome, hypochondriac pain, alternating fever and chills, headache, insomnia, vertigo. You want to use Xiao Yao San with some modifications. What is the choice of modification for the patient?",
+                            choices: ["Remove Chai Hu", "Remove Bai Shao", "Add Bo He, Wu Yao", "Add Mu Dan Pi, Zhi Zi"],
+                            answer: 3
+                        }
+                    },
+                    {
+                        name: { ko: "시호소간산 (Chai Hu Shu Gan San)", en: "Chai Hu Shu Gan San (Bupleurum Powder to Spread the Liver)" },
+                        desc: {
+                            ko: "간기울체, 통증 위주(협륵통, 생리통). 사역산 변방(지실 대신 지각 + 천궁·향부자·진피), 천궁은 행기활혈 보조",
+                            en: "Liver qi stagnation with pain as the main feature (hypochondriac pain, dysmenorrhea). Variation of Si Ni San (Zhi Ke instead of Zhi Shi + Chuan Xiong, Xiang Fu, Chen Pi); Chuan Xiong assists by moving qi and invigorating blood"
+                        }
+                    },
+                    {
+                        name: { ko: "통사요방 (Tong Xie Yao Fang)", en: "Tong Xie Yao Fang (Important Formula for Painful Diarrhea)" },
+                        desc: {
+                            ko: "간승비(간비불화), 비허자 복통설사(사필복통, 사후통완: 설사 전 복통, 설사 후 통증 경감, 장명). 백출(군)·백작·진피·방풍(승양지사, 간목 억제) 4미",
+                            en: "Liver overacting on the spleen (liver-spleen disharmony) in spleen deficiency: painful diarrhea (pain before diarrhea, relieved after; borborygmus). 4 herbs: Bai Zhu (chief), Bai Shao, Chen Pi, Fang Feng (raises yang to stop diarrhea, restrains liver wood)"
+                        },
+                        quiz: {
+                            q: "A patient has chronic borborygmus, abdominal pain, and diarrhea with pain which starts with the urge to defecate and then subsides after completion. The tongue has a thin-white coating and the pulse is wiry (xuan mai) and thin (xi mai). What formula is indicated?",
+                            choices: ["Tong Xie Yao Fang (Important Formula for Painful Diarrhea)", "Ban Xia Xie Xin Tang (Pinellia Drain the Epigastrium Decoction)", "Xiao Yao San (Easy Wanderer Powder)", "Si Ni San (Frigid Extremities Powder)"],
+                            answer: 0
+                        }
+                    }
+                ]
+            },
+            {
+                id: "purgative",
+                title: { ko: "사하제", en: "Purgative Formulas" },
+                rows: [
+                    {
+                        name: { ko: "대승기탕 (Da Cheng Qi Tang)", en: "Da Cheng Qi Tang (Major Order the Qi Decoction)" },
+                        desc: {
+                            ko: "양명부실(비·만·조·실), 조열, 섬어(시험), 열결방류(악취 물설사). 대황(군, 후하)·망초(충복)·후박·지실",
+                            en: "Yangming organ excess (distention, fullness, dryness, hardness), tidal fever, delirious speech (exam), heat bind with circumfluence (foul-smelling watery diarrhea). Da Huang (chief, added last), Mang Xiao (dissolved), Hou Po, Zhi Shi"
+                        },
+                        quiz: {
+                            q: "A 29-year-old male complains of having lower abdominal pain for two days. He hasn't had a bowel movement for about four days, but this morning he began to have green watery diarrhea that smelled foul. There is abdominal distention, flatulence that feels like a solid mass when palpated. His body temperature is 98.9°F. He has a dry red tongue with yellow coating, and forceful rapid pulse. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Da Cheng Qi Tang (Major Order the Qi Decoction)", "Gui Zhi Tang (Cinnamon Decoction)", "Tiao Wei Cheng Qi Tang (Regulate the Stomach and Order the Qi Decoction)", "Li Zhong Wan (Regulate the Middle Pill)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "소승기탕 (Xiao Cheng Qi Tang)", en: "Xiao Cheng Qi Tang (Minor Order the Qi Decoction)" },
+                        desc: {
+                            ko: "양명부실(비·만·실), 중초 복부팽만 위주, 망초 없음",
+                            en: "Yangming organ excess (distention, fullness, hardness), mainly middle-jiao abdominal distention; no Mang Xiao"
+                        },
+                        quiz: {
+                            q: "The symptoms Pi (distention), Man (fullness), and Shi (hardness) are typically treated with:",
+                            choices: ["Da Cheng Qi Tang", "Xiao Cheng Qi Tang", "Tiao Wei Cheng Qi Tang", "Ma Zi Ren Wan"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "조위승기탕 (Tiao Wei Cheng Qi Tang)", en: "Tiao Wei Cheng Qi Tang (Regulate the Stomach and Order the Qi Decoction)" },
+                        desc: {
+                            ko: "양명부실(조·실), 복부팽만 없음. 대황·망초·자감초 3미",
+                            en: "Yangming organ excess (dryness, hardness) without abdominal distention. 3 herbs: Da Huang, Mang Xiao, Zhi Gan Cao"
+                        },
+                        quiz: {
+                            q: "A male patient has constipation after a febrile disease with no distention and fullness. What would be an appropriate formula?",
+                            choices: ["Da Cheng Qi Tang", "Xiao Cheng Qi Tang", "Tiao Wei Cheng Qi Tang"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        name: { ko: "도핵승기탕 (Tao He Cheng Qi Tang)", en: "Tao He Cheng Qi Tang (Peach Pit Decoction to Order the Qi)" },
+                        desc: {
+                            ko: "하초 축혈증(소복급결, 여광, 섬어, 소변자리, 야간 발열). 조위승기탕 + 도인·계지, 도인과 대황 공위군 (cf. 축수증: 소변불리)",
+                            en: "Lower-jiao blood buildup (acute lower abdominal tension, manic behavior, delirious speech, normal urination, fever at night). Tiao Wei Cheng Qi Tang + Tao Ren, Gui Zhi; Tao Ren and Da Huang are co-chiefs (cf. water buildup: urinary difficulty)"
+                        }
+                    },
+                    {
+                        name: { ko: "마자인환 (Ma Zi Ren Wan)", en: "Ma Zi Ren Wan (Hemp Seed Pill)" },
+                        desc: {
+                            ko: "비약증, 장조변비, 소변빈삭 동반. 대황 있음(소승기탕 + 마자인·행인·백작·봉밀)",
+                            en: "Spleen constraint: dry-intestine constipation with frequent urination. Contains Da Huang (Xiao Cheng Qi Tang + Huo Ma Ren, Xing Ren, Bai Shao, honey)"
+                        },
+                        quiz: {
+                            q: "Which statement is not correct regarding Ma Zi Ren Wan?",
+                            choices: ["Xing Ren moisturizes the Intestines and lowers the adverse rising Qi", "Treats constipation with hard stool caused by depletion of fluids and slight Heat in the Interior", "Proper for elderly with mild constipation without Da Huang", "Huo Ma Ren moisturizes the Intestines and relaxes the bowels"],
+                            answer: 2,
+                            note: { ko: "마자인환에는 대황이 포함됨", en: "Ma Zi Ren Wan contains Da Huang" }
+                        }
+                    },
+                    {
+                        name: { ko: "윤장환 (Run Chang Wan)", en: "Run Chang Wan (Moisten the Intestines Pill)" },
+                        desc: {
+                            ko: "혈허, 장조(장고)변비(노인, 산후), 대황 없음. 당귀·생지황·마자인·도인·지각 5미",
+                            en: "Blood deficiency with dry-intestine constipation (elderly, postpartum); no Da Huang. 5 herbs: Dang Gui, Sheng Di Huang, Huo Ma Ren, Tao Ren, Zhi Ke"
+                        },
+                        quiz: {
+                            q: "Which formula doesn't have Da Huang as an ingredient?",
+                            choices: ["Xiao CQT", "Tiao Wei CQT", "Run Chang Wan", "Ma Zi Ren Wan"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        name: { ko: "제천전 (Ji Chuan Jian)", en: "Ji Chuan Jian (Benefit the River Decoction)" },
+                        desc: {
+                            ko: "신양허 변비(소변청장, 요슬산연), 대황 없음. 육종용(군, 온신익정, 윤장)·당귀·우슬(신) + 승마(승청강탁)·택사(탁음 배출)",
+                            en: "Kidney yang deficiency constipation (clear profuse urine, sore weak lower back and knees); no Da Huang. Rou Cong Rong (chief: warms kidney, augments essence, moistens intestines), Dang Gui, Niu Xi (deputies) + Sheng Ma (raises clear, descends turbid), Ze Xie (drains turbid yin)"
+                        }
+                    },
+                    {
+                        name: { ko: "증액탕 (Zeng Ye Tang)", en: "Zeng Ye Tang (Increase the Fluids Decoction)" },
+                        desc: {
+                            ko: "양명 음허변비(증수행주), 대황 없음. 현삼(군)·맥문동·생지황 3미",
+                            en: "Yangming yin-deficiency constipation (increase water to float the boat); no Da Huang. 3 herbs: Xuan Shen (chief), Mai Men Dong, Sheng Di Huang"
+                        },
+                        quiz: {
+                            q: "Which of the following herbs can be added to Xiao Cheng Qi Tang if the patient presents with damage to the Yin Fluids characterized by dry lips, a burnt yellow, dry tongue coating, and a thin and rapid pulse?",
+                            choices: ["Shi Gao, Zhi Mu", "Sheng Di Huang, Xuan Shen, Mai Men Dong", "Lai Fu Zi", "Tao Ren, Chi Shao, Gui Zhi"],
+                            answer: 1,
+                            note: { ko: "증액탕 구성 3미", en: "The 3 herbs of Zeng Ye Tang" }
+                        }
+                    }
+                ]
+            },
+            {
+                id: "dampness",
+                title: { ko: "거습제", en: "Formulas that Dispel Dampness" },
+                rows: [
+                    {
+                        name: { ko: "오령산 (Wu Ling San)", en: "Wu Ling San (Five-Ingredient Powder with Poria)" },
+                        desc: {
+                            ko: "태양축수, 방광기화불리. 3증(수입즉토, 소변불리, 표증), 부종. 택사(군)·복령·저령·백출·계지",
+                            en: "Taiyang water buildup, impaired bladder qi transformation. 3 signs (vomiting right after drinking, urinary difficulty, exterior signs), edema. Ze Xie (chief), Fu Ling, Zhu Ling, Bai Zhu, Gui Zhi"
+                        },
+                        quiz: {
+                            q: "A 22-year-old male patient has been experiencing symptoms for the past week. He first noticed a high fever accompanied by chills, which have been persistent since onset. He also reports dysuria, indicating some form of urinary tract disorder. Furthermore, he feels constantly thirsty and attempts to hydrate himself frequently. However, he has been unable to hold down water and other fluids, resulting in vomiting shortly after intake. Which TCM formula might be the most appropriate for this patient?",
+                            choices: ["Wu Ling San", "Zhu Ling Tang", "Bai Hu Tang", "Gui Zhi Tang"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "영계출감탕 (Ling Gui Zhu Gan Tang)", en: "Ling Gui Zhu Gan Tang (Poria, Cinnamon Twig, Atractylodes and Licorice Decoction)" },
+                        desc: {
+                            ko: "중양부족 수음(담음: 흉협지만, 현훈, 심계, 기단). 온양화음 대표방(복령·계지·백출·자감초)",
+                            en: "Middle yang deficiency with thin mucus (fullness in chest and hypochondria, dizziness, palpitations, shortness of breath). Representative formula to warm yang and transform thin mucus (Fu Ling, Gui Zhi, Bai Zhu, Zhi Gan Cao)"
+                        }
+                    },
+                    {
+                        name: { ko: "진무탕 (Zhen Wu Tang)", en: "Zhen Wu Tang (True Warrior Decoction)" },
+                        desc: {
+                            ko: "비신양허 수기내정(소변불리, 부종, 설사, 심계, 현훈, 몸떨림). 부자(군) + 백작(이수, 부자 조열 완화)",
+                            en: "Spleen-kidney yang deficiency with water retention (urinary difficulty, edema, diarrhea, palpitations, dizziness, body tremors). Fu Zi (chief) + Bai Shao (promotes urination, tempers Fu Zi's dry heat)"
+                        },
+                        quiz: {
+                            q: "A 47-year-old female came to see you because of whole body edema and difficult breathing. Although she has had these symptoms for the past five years, in the last month they have become worse because of the recent cold weather. She was diagnosed with congestive heart failure four years ago. She also complains of palpitations, heaviness and aching in her legs, a heavy feeling in the chest, a cough with some thin white sputum, scanty clear urine, loose stools and a poor appetite. Other clinical signs include cold limbs, a pale tongue with smooth white coating, and a deep, weak, thready pulse. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Zhen Wu Tang (True Warrior Decoction)", "Wu Pi San (Five Peel Powder)", "Zhu Ling Tang (Polyporus Decoction)", "Wu Ling San (Five Ingredient Powder with Poria)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "실비음 (Shi Pi Yin)", en: "Shi Pi Yin (Bolster the Spleen Decoction)" },
+                        desc: {
+                            ko: "음수(비양허 한습 부종, 하반신 위주, 수족냉, 불갈, 대변당설). 부자·건강(군)",
+                            en: "Yin edema (spleen yang deficiency with cold-damp edema, mainly lower body, cold limbs, no thirst, loose stools). Fu Zi, Gan Jiang (chiefs)"
+                        }
+                    },
+                    {
+                        name: { ko: "저령탕 (Zhu Ling Tang)", en: "Zhu Ling Tang (Polyporus Decoction)" },
+                        desc: {
+                            ko: "수열호결(음허수열: 소변불리, 발열, 구갈, 심번불면). 저령(군)·복령·택사·활석·아교(양화: 나머지 약 달여 거른 뒤 녹여 넣음) (cf. 오령산)",
+                            en: "Water and heat clumping with yin deficiency (urinary difficulty, fever, thirst, irritability and insomnia). Zhu Ling (chief), Fu Ling, Ze Xie, Hua Shi, E Jiao (melted into the strained decoction) (cf. Wu Ling San)"
+                        },
+                        quiz: {
+                            q: "A 31-year-old female complains of difficult urination since she gave birth to her baby two months ago. The color of the urine is yellow. Sometimes there is blood in her urine. She also feels a low-grade fever in the afternoon, thirst with a desire to drink, restlessness, insomnia and general low energy. Her tongue is red with dry yellow coating, and her pulse is thin and rapid. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Ba Zheng San (Eight Herb Powder for Rectification)", "Wu Pi San (Five Peel Decoction)", "Zhu Ling Tang (Polyporus Decoction)", "Long Dan Xie Gan Tang (Gentiana Longdancao Decoction to Drain Liver)"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        name: { ko: "팔정산 (Ba Zheng San)", en: "Ba Zheng San (Eight-Herb Powder for Rectification)" },
+                        desc: {
+                            ko: "실증 하초습열 림증(열림 주치, 혈림 겸치), 배뇨통, 작열감. 목통·활석·치자·대황 (cf. 석림 대표방: 석위산)",
+                            en: "Excess-type lower-jiao damp-heat painful urinary dysfunction (mainly heat lin, also blood lin), painful burning urination. Mu Tong, Hua Shi, Zhi Zi, Da Huang (cf. representative formula for stone lin: Shi Wei San)"
+                        },
+                        quiz: {
+                            q: "A 39-year-old female began experiencing painful and burning sensations while urinating two days ago. She has difficulty urinating with some dribbling. The urine is scanty, dark and yellow. She complains that this happens about twenty times a day. She is thirsty and wants to drink cold water. The urinalysis was positive for Nitrite and the urine culture was positive for E. coli. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Zhu Ling Tang", "Ba Zhen Tang", "Ba Zheng San", "Long Dan Xie Gan Tang"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        name: { ko: "인진호탕 (Yin Chen Hao Tang)", en: "Yin Chen Hao Tang (Virgate Wormwood Decoction)" },
+                        desc: {
+                            ko: "간담습열 양황(선명한 귤색 황달), 양명. 인진호(군)·치자·대황 3미 (cf. 인진오령산: 태양)",
+                            en: "Liver-gallbladder damp-heat yang jaundice (bright orange-yellow), Yangming. 3 herbs: Yin Chen Hao (chief), Zhi Zi, Da Huang (cf. Yin Chen Wu Ling San: Taiyang)"
+                        },
+                        quiz: {
+                            q: "A patient is referred to you from another practitioner and a copy of the treatment notes is provided to you. The patient reported to the other practitioner with high fever and a large pulse and there is something on the page that looks like \"yang ming syndrome\". Additionally, the patient was constipated and reported a burning anus. The patient was prescribed Yin Chen Hao Tang. What is the likely pathomechanism of this disease that the former practitioner determined?",
+                            choices: ["Yang Ming heat returning to the exterior and blocking the pores", "An accumulation of dampness and heat steaming the liver and gallbladder leading to jaundice", "Great fire scorching the blood causing blood stasis", "Fire rising from the stomach to scorch the lungs leading to internal dryness"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "오피산 (Wu Pi San)", en: "Wu Pi San (Five-Peel Powder)" },
+                        desc: {
+                            ko: "비허 피수(얼굴·사지 피하정체, 함요부종). 5가지 껍질(이피치피: 생강피·상백피·진피·대복피·복령피)",
+                            en: "Spleen deficiency skin edema (subcutaneous fluid in face and limbs, pitting edema). Five peels (treat skin with skin): Sheng Jiang Pi, Sang Bai Pi, Chen Pi, Da Fu Pi, Fu Ling Pi"
+                        },
+                        quiz: {
+                            q: "A 36-year-old female patient presents to your clinic with complaints of generalized edema. She reports feeling bloated all over her body, particularly in her legs and face. She has been gaining weight progressively over the last few months despite no significant changes in diet or physical activity. She also mentions experiencing shortness of breath on exertion and noticing an increase in her urination frequency, particularly at night. Pulse is floating. In addition to these physical symptoms, the patient also reports feeling fatigued and lacking energy. Her blood pressure and heart rate are within normal limits, and her past medical history is unremarkable.",
+                            choices: ["Wu Pi San", "Zhu Ling Tang", "Wu Ling San", "Zhen Wu Tang"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "비해분청음 (Bi Xie Fen Qing Yin)", en: "Bi Xie Fen Qing Yin (Dioscorea Hypoglauca Decoction to Separate the Clear)" },
+                        desc: {
+                            ko: "하초허한 고림(쌀뜨물 백탁뇨, 단백뇨, 소변빈삭). 비해(군, 분청별탁)·익지인·오약·석창포 4미",
+                            en: "Lower-jiao deficiency cold cloudy painful urinary dysfunction (milky rice-water urine, proteinuria, frequent urination). 4 herbs: Bi Xie (chief, separates clear from turbid), Yi Zhi Ren, Wu Yao, Shi Chang Pu"
+                        }
+                    },
+                    {
+                        name: { ko: "이묘산 (Er Miao San)", en: "Er Miao San (Two-Marvel Powder)" },
+                        desc: {
+                            ko: "하초 습열하주(무릎·발목 홍종열통, 황대하, 음낭습양). 황백·창출 1:1 (+우슬: 삼묘환, +의이인: 사묘환)",
+                            en: "Damp-heat pouring down to the lower jiao (red, swollen, hot painful knees and ankles, yellow vaginal discharge, damp itchy scrotum). Huang Bai, Cang Zhu 1:1 (+Niu Xi: San Miao Wan; +Yi Yi Ren: Si Miao Wan)"
+                        }
+                    },
+                    {
+                        name: { ko: "강활승습탕 (Qiang Huo Sheng Shi Tang)", en: "Qiang Huo Sheng Shi Tang (Notopterygium Decoction to Overcome Dampness)" },
+                        desc: {
+                            ko: "풍습재표(두통, 목·등·허리가 무겁고 뻐근해 몸 돌리기 힘듦). 강활·독활(군)",
+                            en: "Wind-dampness in the exterior (headache, heavy stiff neck, back and lower back with difficulty turning). Qiang Huo, Du Huo (chiefs)"
+                        }
+                    },
+                    {
+                        name: { ko: "견비탕 (Juan Bi Tang)", en: "Juan Bi Tang (Remove Painful Obstruction Decoction)" },
+                        desc: {
+                            ko: "풍한습비 + 기혈부족(영위허). 상지·어깨 통증, 저림. 강황(상지 인경)·강활·황기",
+                            en: "Wind-cold-damp painful obstruction + qi and blood deficiency (nutritive-protective deficiency): upper limb and shoulder pain, numbness. Jiang Huang (guides to upper limbs), Qiang Huo, Huang Qi"
+                        },
+                        quiz: {
+                            q: "A 52-year-old female patient comes to your clinic complaining of joint pain and stiffness that has been persisting for the past three months. She reports the pain is most severe in her shoulders, elbows, and wrists, making her daily activities challenging. The pain tends to worsen with cold and damp weather and eases with warmth. Upon examination, the joints do not show any visible swelling, redness, or deformity. Her pulse is deep and slow, and her tongue is swollen with a white coating.",
+                            choices: ["Juan Bi Tang", "Gui Zhi Shao Yao Zhi Mu Tang", "Du Huo Ji Sheng Tang", "Qiang Huo Sheng Shi Tang"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "계지작약지모탕 (Gui Zhi Shao Yao Zhi Mu Tang)", en: "Gui Zhi Shao Yao Zhi Mu Tang (Cinnamon Twig, Peony and Anemarrhena Decoction)" },
+                        desc: {
+                            ko: "풍한습비 화열(역절풍, 학슬풍, 관절 부종, 국소열감, 신체 수척). 계지·마황·부자 + 백작·지모",
+                            en: "Wind-cold-damp painful obstruction transforming into heat (joint-running wind, crane's knee wind, swollen joints, local heat, emaciation). Gui Zhi, Ma Huang, Fu Zi + Bai Shao, Zhi Mu"
+                        }
+                    },
+                    {
+                        name: { ko: "독활기생탕 (Du Huo Ji Sheng Tang)", en: "Du Huo Ji Sheng Tang (Angelica Pubescens and Sangjisheng Decoction)" },
+                        desc: {
+                            ko: "만성 비증(간신·기혈부족, 요슬산연, 굴신불리). 독활(군)·상기생·두충·우슬 + 사물탕 + 인삼·복령·감초(백출 없음)",
+                            en: "Chronic painful obstruction (liver-kidney and qi-blood deficiency, sore weak lower back and knees, limited flexion and extension). Du Huo (chief), Sang Ji Sheng, Du Zhong, Niu Xi + Si Wu Tang + Ren Shen, Fu Ling, Gan Cao (no Bai Zhu)"
+                        },
+                        quiz: {
+                            q: "What would be combined with the formula Du Huo Ji Sheng Tang (Angelica Pubescens and Sangjisheng Decoction) for severe pain?",
+                            choices: ["Bai Hua She (Bungarus Multicinctus), Rou Gui (Cortex Cinnamomi), Di Long (Lumbricus)", "Di Long (Lumbricus), Hong Hua (Flos Carthami Tinctorii), Bai Hua She (Bungarus Multicinctus)", "Rou Gui (Cortex Cinnamomi), Hong Hua (Flos Carthami Tinctorii), Bai Hua She (Bungarus Multicinctus)", "Rou Gui (Cortex Cinnamomi), Di Long (Lumbricus)"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "삼인탕 (San Ren Tang)", en: "San Ren Tang (Three-Nut Decoction)" },
+                        desc: {
+                            ko: "습온초기(습중어열, 오후 발열, 두중, 흉민). 행인(상)·백두구(중)·의이인(하) 삼초분소",
+                            en: "Early-stage damp-warmth (dampness more than heat, afternoon fever, heavy head, chest oppression). Xing Ren (upper), Bai Dou Kou (middle), Yi Yi Ren (lower) separate dampness through the three jiao"
+                        }
+                    },
+                    {
+                        name: { ko: "곽향정기산 (Huo Xiang Zheng Qi San)", en: "Huo Xiang Zheng Qi San (Agastache Powder to Rectify the Qi)" },
+                        desc: {
+                            ko: "외감풍한 + 내상습체. 토(이진탕)·사(평위산) 곽란, 유맥. 곽향(군) 표리동치",
+                            en: "External wind-cold + internal damp stagnation: sudden turmoil with vomiting (Er Chen Tang) and diarrhea (Ping Wei San), soggy pulse. Huo Xiang (chief) treats exterior and interior together"
+                        },
+                        quiz: {
+                            q: "A 40-year-old female comes to you because she has had diarrhea and vomiting for the past two days. She also reports epigastric and abdominal pain and bloating. Other symptoms include nausea, flatulence, loss of appetite, headache, fever and dislike of cold. She has a white greasy tongue coating, and her pulse is soggy and floating. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Huo Xiang Zheng Qi San (Agastache Powder to Rectify the Qi)", "Si Shen Wan (Four Miracle Pill)", "Ge Gen Tang (Kudzu Decoction)", "Huang Lian Jie Du Tang (Coptis Decoction to Relieve Toxicity)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "평위산 (Ping Wei San)", en: "Ping Wei San (Calm the Stomach Powder)" },
+                        desc: {
+                            ko: "중초 한습체(완복창만, 식욕부진, 백후니태). 창출(군)·후박·진피·자감초 4미",
+                            en: "Cold-damp stagnation in the middle jiao (epigastric and abdominal distention, poor appetite, thick white greasy coating). 4 herbs: Cang Zhu (chief), Hou Po, Chen Pi, Zhi Gan Cao"
+                        },
+                        quiz: {
+                            q: "A 40-year-old man presents to your clinic complaining of a dull abdominal pain, loss of appetite, and a sensation of fullness after eating small amounts. He also reports occasional nausea and a sour taste in his mouth. His tongue has a greasy, white coating and his pulse is moderate.",
+                            choices: ["Ping Wei San (Calm the Stomach Powder)", "Liu Wei Di Huang Wan (Six-Ingredient Pill with Rehmannia)", "Yue Ju Wan (Escape Restraint Pill)", "Ba Zheng San (Eight-Herb Powder for Rectification)"],
+                            answer: 0
+                        }
+                    }
+                ]
+            },
+            {
+                id: "phlegm",
+                title: { ko: "거담제", en: "Formulas that Dispel Phlegm" },
+                rows: [
+                    {
+                        name: { ko: "이진탕 (Er Chen Tang)", en: "Er Chen Tang (Two-Aged Decoction)" },
+                        desc: {
+                            ko: "습담 기본방(희고 많은 가래, 쉽게 뱉어짐, 활맥). 오래된 반하(군)·진피(신)·복령·자감초",
+                            en: "Basic formula for damp-phlegm (copious white sputum, easily expectorated, slippery pulse). Aged Ban Xia (chief), Chen Pi (deputy), Fu Ling, Zhi Gan Cao"
+                        },
+                        quiz: {
+                            q: {
+                                ko: "해수, 백색 다량의 담이 잘 뱉어진다. 흉격의 비만과 민감, 오심구토, 현훈, 설반대, 태후 백니, 맥활한 경우 적당한 처방은?",
+                                en: "Cough with copious white sputum that is easily expectorated, focal distention and oppression in the chest and diaphragm, nausea and vomiting, dizziness, a pale enlarged tongue with a thick white greasy coating, and a slippery pulse. Which formula is appropriate?"
+                            },
+                            choices: [
+                                { ko: "이진탕", en: "Er Chen Tang" },
+                                { ko: "온담탕", en: "Wen Dan Tang" },
+                                { ko: "지수산", en: "Zhi Sou San" },
+                                { ko: "반하백출천마탕", en: "Ban Xia Bai Zhu Tian Ma Tang" }
+                            ],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "온담탕 (Wen Dan Tang)", en: "Wen Dan Tang (Warm the Gallbladder Decoction)" },
+                        desc: {
+                            ko: "담열내요(담위불화: 불면, 정신증상, 심계, 경계, 다몽, 구고). 이진탕 + 지실·죽여",
+                            en: "Internal harassment of phlegm-heat (gallbladder-stomach disharmony: insomnia, mental symptoms, palpitations, fright, dream-disturbed sleep, bitter taste). Er Chen Tang + Zhi Shi, Zhu Ru"
+                        },
+                        quiz: {
+                            q: "An 18-year-old woman fails a school examination and becomes very dejected. Over the next two months she becomes depressed and begins experiencing palpitations, insomnia, mental dullness, and apathy. In the third month, her speech becomes incoherent. She suffers from delusions and mood swings, and murmurs things over and over, frequently interrupting herself. Her tongue has greasy yellow fur and a red tip. Her pulse is slippery-rapid. Which of the following formulas would you select to treat this patient?",
+                            choices: ["Chai Hu Shu Gan San", "Wen Dan Tang", "Gan Mai Da Zao Tang", "Gui Pi Tang"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "반하백출천마탕 (Ban Xia Bai Zhu Tian Ma Tang)", en: "Ban Xia Bai Zhu Tian Ma Tang (Pinellia, White Atractylodes and Gastrodia Decoction)" },
+                        desc: {
+                            ko: "풍담상요(심한 현훈, 두통, 오심구토, 메니에르). 반하(화담)·천마(식풍) 군약",
+                            en: "Wind-phlegm harassing upward (severe vertigo, headache, nausea and vomiting, Meniere's disease). Ban Xia (transforms phlegm) and Tian Ma (extinguishes wind) are chiefs"
+                        },
+                        quiz: {
+                            q: "A male patient, aged 38, has been diagnosed with Meniere's disease three years ago. His condition presents with episodes of dizziness, vertigo, tinnitus, hearing loss, and headaches causing a sensation of heaviness in the head. His symptoms intensify with physical movements. During a vertigo attack, he also experiences nausea, reduced appetite, and a stifling sensation in his chest. His tongue has a greasy coating, and his pulse feels wiry and slippery. Which herbal treatment would be best suited for him?",
+                            choices: ["Er Chen Tang (Two Cured Decoction)", "Tian Ma Gou Teng Yin (Gastrodia and Uncaria Decoction)", "Si Wu Tang (Four Substance Decoction)", "Ban Xia Bai Zhu Tian Ma Tang (Pinellia, White Atractylodes, and Gastrodia Decoction)"],
+                            answer: 3
+                        }
+                    },
+                    {
+                        name: { ko: "청기화담환 (Qing Qi Hua Tan Wan)", en: "Qing Qi Hua Tan Wan (Clear the Qi and Transform Phlegm Pill)" },
+                        desc: {
+                            ko: "폐열, 열담(소리나는 끈적한 황담, 황니태, 활삭맥). 담남성(군)·과루인·황금",
+                            en: "Lung heat with hot phlegm (rattling sticky yellow sputum, yellow greasy coating, slippery rapid pulse). Dan Nan Xing (chief), Gua Lou Ren, Huang Qin"
+                        },
+                        quiz: {
+                            q: "A patient presents with pain and stiffness in the neck, sore extremities, a feeling of fullness in the chest, nasal congestion, and a productive cough. The patient was prescribed Ge Gen Tang (Kudzu Decoction) for one week. After camping for the weekend with her son's scout trip, the patient returns with a respiratory tract infection and complains of sticky, thick yellow phlegm that is difficult to expectorate. The patient also reports constipation, cough, dark urine, and a feeling of distention in the chest. Which is the best formula for this patient at this time?",
+                            choices: ["Su Zi Jiang Qi Tang (Perilla Fruit Decoction for Directing Qi Downwards)", "Er Chen Tang (Two-Aged Decoction)", "Da Cheng Qi Tang (Major Order the Qi Decoction)", "Qing Qi Hua Tan Tang (Clear the Qi and Transform Phlegm Pill)"],
+                            answer: 3
+                        }
+                    },
+                    {
+                        name: { ko: "패모과루산 (Bei Mu Gua Lou San)", en: "Bei Mu Gua Lou San (Fritillaria and Trichosanthes Fruit Powder)" },
+                        desc: {
+                            ko: "조담해수(안 뱉어지는 껄끄러운 가래, 인건, 활맥 cf. 음허). 패모(군)·과루·천화분·복령·귤홍·길경",
+                            en: "Dry-phlegm cough (scanty rough sputum hard to expectorate, dry throat, slippery pulse; cf. yin deficiency). Bei Mu (chief), Gua Lou, Tian Hua Fen, Fu Ling, Ju Hong, Jie Geng"
+                        },
+                        quiz: {
+                            q: "A 50-year-old female patient comes to your clinic with a three-week history of persistent dry cough. She reports the cough is non-productive and often worsens at night. She has had no fever, weight loss, or changes in appetite, but she mentions that the persistent cough is interfering with her sleep and daily activities. Tongue/Pulse: red and dry tongue with white coating / rapid and thin but strong or slippery pulse.",
+                            choices: ["Qing Qi Hua Tan Wan", "Bei Mu Gua Lou San (Fritillaria and Trichosanthes Fruit Powder)"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        name: { ko: "삼자양친탕 (San Zi Yang Qin Tang)", en: "San Zi Yang Qin Tang (Three-Seed Decoction to Nourish One's Parents)" },
+                        desc: {
+                            ko: "노인성 해수, 담옹기역(희고 많은 가래, 천식, 소화장애). 소자·백개자·내복자 3씨앗",
+                            en: "Cough in the elderly, phlegm obstruction with rebellious qi (copious white sputum, wheezing, poor digestion). 3 seeds: Su Zi, Bai Jie Zi, Lai Fu Zi"
+                        }
+                    },
+                    {
+                        name: { ko: "지수산 (Zhi Sou San)", en: "Zhi Sou San (Stop Coughing Powder)" },
+                        desc: {
+                            ko: "외감 후 오래된 해수 + 경미한 표증, 인양해수(목 간지러움). 온윤불조(해표력 약함)",
+                            en: "Lingering cough after external contraction + mild exterior signs, cough with itchy throat. Warm and moist but not drying (weak exterior-releasing action)"
+                        },
+                        quiz: {
+                            q: "The actions for Zhi Sou San (Stop Cough Powder) are:",
+                            choices: ["Clears heat and transforms phlegm; Directs Lung Qi downward and stops coughing", "Moistens the Lungs and clears heat; Regulates the Qi and transforms phlegm", "Clears the Gall Bladder and harmonizes the Stomach; Regulates Qi and transforms phlegm", "Stop cough; Transforms phlegm; Disperses the exterior; Disseminates Lung qi"],
+                            answer: 3
+                        }
+                    }
+                ]
+            },
+            {
+                id: "food",
+                title: { ko: "소도제", en: "Formulas that Reduce Food Stagnation" },
+                rows: [
+                    {
+                        name: { ko: "보화환 (Bao He Wan)", en: "Bao He Wan (Preserve Harmony Pill)" },
+                        desc: {
+                            ko: "식적(냄새나는 트림, 애부탄산, 설사). 산사(군, 육식)·신곡(주)·내복자(곡) + 이진탕 기반 + 연교(청열)",
+                            en: "Food stagnation (foul belching, acid regurgitation, diarrhea). Shan Zha (chief, meat), Shen Qu (alcohol), Lai Fu Zi (grains) + Er Chen Tang base + Lian Qiao (clears heat)"
+                        },
+                        quiz: {
+                            q: "An 11-year-old boy complains that an hour after eating dinner last night he began feeling discomfort and pain in the epigastrium, along with fetid belching, acid regurgitation and abdominal fullness and bloating. After having diarrhea this morning, his symptoms were reduced. Examination reveals his tongue to be red with a greasy, yellow coating, and his pulse to be slippery and rapid. Which of the following herbal formulas is the most appropriate?",
+                            choices: ["Li Zhong Wan (Regulate the Middle Pill)", "Ping Wei San (Calm the Stomach Powder)", "Bao He Wan (Preserve Harmony Pill)", "Ban Xia Xie Xin Tang (Pinellia Decoction to Drain the Epigastrium)"],
+                            answer: 2
+                        }
+                    }
+                ]
+            },
+            {
+                id: "dryness",
+                title: { ko: "치조제", en: "Formulas that Treat Dryness" },
+                rows: [
+                    {
+                        name: { ko: "행소산 (Xing Su San)", en: "Xing Su San (Apricot Kernel and Perilla Leaf Powder)" },
+                        desc: {
+                            ko: "외감 양조(서늘한 조증, 오한무한, 묽은 가래, 백태). 행인·소엽(군)",
+                            en: "External cool-dryness (chills without sweating, thin watery sputum, white coating). Xing Ren, Zi Su Ye (chiefs)"
+                        },
+                        quiz: {
+                            q: "A 45-year-old woman visits your clinic after returning from a week-long trip to a desert in the late fall season. She has been experiencing a dry cough, sore throat, slight headache, mild fever, and mild chills. She reports no runny nose or sweating, and her tongue has a thin, white coating. Her pulse appears to be floating.",
+                            choices: ["Xing Su San (Apricot and Perilla Powder)", "Gui Zhi Tang (Cinnamon Twig Decoction)", "Bai He Gu Jin Tang (Lily Bulb Decoction to Preserve the Metal)", "Da Cheng Qi Tang (Major Order the Qi Decoction)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "상행탕 (Sang Xing Tang)", en: "Sang Xing Tang (Mulberry Leaf and Apricot Kernel Decoction)" },
+                        desc: {
+                            ko: "외감 온조(폐조, 발열, 마른기침, 박백건태). 상엽·행인(군)·이피·치자피·사삼·패모·담두시",
+                            en: "External warm-dryness (lung dryness, fever, dry cough, thin white dry coating). Sang Ye, Xing Ren (chiefs), pear peel, Zhi Zi peel, Sha Shen, Bei Mu, Dan Dou Chi"
+                        },
+                        quiz: {
+                            q: "Which of the following is an appropriate modification of Sang Xing Tang (Mulberry Leaf and Apricot Kernel Decoction) for nosebleed due to severe heat?",
+                            choices: ["Add Qing Hao (Artemisiae Herba) and Mu Dan Pi (Moutan Cortex), increase dosage of Zhi Zi (Gardeniae Fructus)", "Increase dosage of Zhi Zi (Gardeniae Fructus) and Zhe Bei Mu (Fritillariae Thunbergii Bulbus)", "Add Qing Hao (Artemisiae Herba) and Mu Dan Pi (Moutan Cortex), increase dosage of Zhe Bei Mu (Fritillariae Thunbergii Bulbus)", "Add Qing Hao (Artemisiae Herba) and Mu Dan Pi (Moutan Cortex)"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        name: { ko: "청조구폐탕 (Qing Zao Jiu Fei Tang)", en: "Qing Zao Jiu Fei Tang (Eliminate Dryness and Rescue the Lungs Decoction)" },
+                        desc: {
+                            ko: "조열상폐 중증(기음양상, 심한 발열, 무담 건해, 천식, 건무태). 상엽(군)·석고(신)·아교·맥문동·호마인·인삼",
+                            en: "Severe dry-heat damaging the lungs (both qi and yin injured, high fever, dry cough without sputum, wheezing, dry tongue without coating). Sang Ye (chief), Shi Gao (deputy), E Jiao, Mai Men Dong, Hu Ma Ren, Ren Shen"
+                        }
+                    },
+                    {
+                        name: { ko: "맥문동탕 (Mai Men Dong Tang)", en: "Mai Men Dong Tang (Ophiopogonis Decoction)" },
+                        desc: {
+                            ko: "폐위음허, 기역(폐위증, 끈적한 가래, 허삭맥). 맥문동(군):반하 7:1, 배토생금(인삼·감초·대조·갱미)",
+                            en: "Lung-stomach yin deficiency with rebellious qi (lung atrophy, sticky sputum, deficient rapid pulse). Mai Men Dong (chief) : Ban Xia = 7:1; cultivate earth to generate metal (Ren Shen, Gan Cao, Da Zao, Geng Mi)"
+                        },
+                        quiz: {
+                            q: "A 55-year-old female patient presents to your clinic with a mild fever and chills, as well as shortness of breath. She reports her mouth and throat feeling very dry and experiencing frequent thirst. Her tongue appears red with a minimal coating. She complains of sticky phlegm that is difficult to expectorate. Her pulse is thin and rapid. She has a history of chronic obstructive pulmonary disease (COPD).",
+                            choices: ["Mai Men Dong Tang (Ophiopogonis Decoction)", "Bei Mu Gua Lou San (Fritillaria and Trichosanthes Fruit Powder)", "Yu Ping Feng San (Jade Windscreen Powder)", "Dang Gui Bu Xue Tang (Tangkuei Decoction to Tonify the Blood)"],
+                            answer: 0
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // State
+        let currentLang = 'ko';
+        let openQuiz = null; // { catIdx, rowIdx }
+
+        function getLanguageFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('lang');
+            if (lang === 'en' || lang === 'eng' || lang === 'english') return 'en';
+            return 'ko';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function tr(value) {
+            return typeof value === 'string' ? value : value[currentLang];
+        }
+
+        function updateURL(lang) {
+            const url = new URL(window.location);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+        }
+
+        function renderHeader() {
+            const t = UI_TEXT[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = t.docTitle;
+            document.getElementById('header-link').href = `index.html?lang=${currentLang}`;
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('page-subtitle').textContent = t.pageSubtitle;
+        }
+
+        function renderCategoryNav() {
+            const nav = document.getElementById('category-nav');
+            nav.innerHTML = FORMULA_DATA.map(cat => `
+                <a href="#sec-${cat.id}"
+                   class="px-3 py-1.5 rounded-full text-xs md:text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-200/70 hover:text-stone-900 transition-colors shadow-sm">
+                    ${escapeHtml(cat.title[currentLang])}
+                </a>
+            `).join('');
+        }
+
+        function renderSections() {
+            const t = UI_TEXT[currentLang];
+            const container = document.getElementById('sections-container');
+
+            container.innerHTML = FORMULA_DATA.map((cat, catIdx) => {
+                const rowsHtml = cat.rows.map((row, rowIdx) => {
+                    const quizLink = row.quiz
+                        ? ` <button type="button" class="quiz-link ml-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-stone-700 text-white hover:bg-stone-600 transition-colors align-middle"
+                               data-cat="${catIdx}" data-row="${rowIdx}">${escapeHtml(t.quiz)}</button>`
+                        : '';
+                    return `
+                        <tr class="border-b border-stone-100 last:border-b-0 hover:bg-stone-50/70 transition-colors">
+                            <td class="px-4 py-3.5 text-sm md:text-[15px] font-semibold text-stone-800 align-top md:w-[28%]">
+                                ${escapeHtml(row.name[currentLang])}
+                            </td>
+                            <td class="px-4 py-3.5 text-sm md:text-[15px] text-stone-700 leading-relaxed align-top">
+                                ${escapeHtml(row.desc[currentLang])}${quizLink}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="sec-${cat.id}" class="section-anchor bg-white rounded-xl border border-stone-200/90 shadow-sm overflow-hidden">
+                        <div class="px-5 py-3.5 bg-stone-100/90 border-b border-stone-200 flex items-center justify-between">
+                            <h2 class="text-lg md:text-xl font-bold text-stone-800">
+                                ${escapeHtml(cat.title[currentLang])}
+                            </h2>
+                            <span class="text-xs font-medium text-stone-500">${cat.rows.length}</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-stone-50/80 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
+                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colFormula)}</th>
+                                        <th class="px-4 py-2.5 font-semibold">${escapeHtml(t.colDesc)}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // Quiz modal
+        function renderQuiz() {
+            if (!openQuiz) return;
+            const t = UI_TEXT[currentLang];
+            const row = FORMULA_DATA[openQuiz.catIdx].rows[openQuiz.rowIdx];
+            const quiz = row.quiz;
+
+            document.getElementById('quiz-title').textContent = `${t.quiz} · ${row.name[currentLang]}`;
+            document.getElementById('quiz-question').textContent = tr(quiz.q);
+            document.getElementById('quiz-choices').innerHTML = quiz.choices.map((choice, i) => `
+                <button type="button" data-idx="${i}"
+                    class="quiz-choice text-left px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-sm text-stone-800 hover:bg-stone-100 transition-colors">
+                    <span class="font-bold mr-1.5">${String.fromCharCode(65 + i)}.</span>${escapeHtml(tr(choice))}
+                </button>
+            `).join('');
+
+            const result = document.getElementById('quiz-result');
+            result.classList.add('hidden');
+            result.innerHTML = '';
+        }
+
+        function answerQuiz(idx) {
+            const t = UI_TEXT[currentLang];
+            const quiz = FORMULA_DATA[openQuiz.catIdx].rows[openQuiz.rowIdx].quiz;
+            const buttons = document.querySelectorAll('#quiz-choices .quiz-choice');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-stone-100');
+                if (i === quiz.answer) btn.classList.add('is-correct');
+                else if (i === idx) btn.classList.add('is-wrong');
+            });
+
+            const isCorrect = idx === quiz.answer;
+            const answerText = `${String.fromCharCode(65 + quiz.answer)}. ${tr(quiz.choices[quiz.answer])}`;
+            const note = quiz.note ? `<div class="mt-1 text-stone-600">${escapeHtml(tr(quiz.note))}</div>` : '';
+            const result = document.getElementById('quiz-result');
+            result.innerHTML = `
+                <div class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">${escapeHtml(isCorrect ? t.correct : t.wrong)}</div>
+                <div class="mt-1"><span class="font-semibold">${escapeHtml(t.answer)}:</span> ${escapeHtml(answerText)}</div>
+                ${note}
+            `;
+            result.classList.remove('hidden');
+        }
+
+        function showQuiz(catIdx, rowIdx) {
+            openQuiz = { catIdx, rowIdx };
+            renderQuiz();
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuiz() {
+            openQuiz = null;
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderCategoryNav();
+            renderSections();
+            renderQuiz();
+        }
+
+        function toggleLanguage(event) {
+            event.preventDefault();
+            currentLang = currentLang === 'ko' ? 'en' : 'ko';
+            updateURL(currentLang);
+            renderAll();
+        }
+
+        document.getElementById('sections-container').addEventListener('click', (event) => {
+            const link = event.target.closest('.quiz-link');
+            if (link) showQuiz(Number(link.dataset.cat), Number(link.dataset.row));
+        });
+
+        document.getElementById('quiz-choices').addEventListener('click', (event) => {
+            const btn = event.target.closest('.quiz-choice');
+            if (btn && !btn.disabled) answerQuiz(Number(btn.dataset.idx));
+        });
+
+        document.getElementById('quiz-modal').addEventListener('click', (event) => {
+            if (event.target.id === 'quiz-modal') closeQuiz();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && openQuiz) closeQuiz();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentLang = getLanguageFromURL();
+            renderAll();
+        });
+    </script>
+</body>
+
+</html>
