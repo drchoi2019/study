@@ -170,10 +170,9 @@
 
     <!-- Quiz Modal -->
     <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4"
-        role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+        role="dialog" aria-modal="true" aria-label="Quiz">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div class="px-5 py-3.5 bg-stone-100/90 border-b border-stone-200 flex items-center justify-between sticky top-0">
-                <h3 id="quiz-title" class="text-base md:text-lg font-bold text-stone-800"></h3>
+            <div class="px-5 py-3.5 bg-stone-100/90 border-b border-stone-200 flex items-center justify-end sticky top-0">
                 <button type="button" onclick="closeQuiz()" aria-label="Close"
                     class="w-8 h-8 rounded-md text-stone-500 hover:bg-stone-200 hover:text-stone-800 text-xl leading-none">&times;</button>
             </div>
@@ -919,7 +918,6 @@
             const row = FORMULA_DATA[openQuiz.catIdx].rows[openQuiz.rowIdx];
             const quiz = row.quiz;
 
-            document.getElementById('quiz-title').textContent = `${t.quiz} · ${row.name[currentLang]}`;
             document.getElementById('quiz-question').textContent = tr(quiz.q);
             document.getElementById('quiz-choices').innerHTML = quiz.choices.map((choice, i) => `
                 <button type="button" data-idx="${i}"
